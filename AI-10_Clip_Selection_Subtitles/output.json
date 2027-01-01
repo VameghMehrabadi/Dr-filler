@@ -1,0 +1,1209 @@
+{
+  "decisions": {
+    "B1": "ready",
+    "B2": "ready"
+  },
+  "details": {
+    "schema_version": "ai10-output-v1",
+    "units": {
+      "time": "seconds (float); all intervals are half-open [start, end)",
+      "window_duration": "seconds; valid range is 20.0 <= duration <= 30.0",
+      "subtitle_time": "local to clip start (0.000), HH:MM:SS,mmm",
+      "caption": "word count by whitespace tokens; maximum 35 words"
+    },
+    "semantic_method": {
+      "method": "hybrid semantic relevance: TF-IDF vector representation (char 3-grams + word unigrams/bigrams, cosine) + Multinomial Naive Bayes topic classifier; deterministic thresholds, interval rules and overlap checks",
+      "embedding_type": "TF-IDF char 3-grams + word unigrams/bigrams, cosine similarity",
+      "ml_classifier": {
+        "type": "MultinomialNaiveBayes",
+        "alpha": 1.0,
+        "features": "char 3-grams + word unigrams/bigrams",
+        "trained_on": "syllabus topic texts (title + problem + solution + keywords); labels = topic_id",
+        "training_mode": "fit at runtime on the input syllabus; no fixed/precomputed topic predictions",
+        "vocabulary_size": 794
+      },
+      "brief_topic_formula": "0.5 * cosine(brief, topic) + 0.5 * nb_confidence(topic | brief)",
+      "window_formula": "0.45 * cosine(brief, window) + 0.30 * cosine(topic, window) + 0.25 * nb_confidence(topic | window)",
+      "weights": {
+        "topic_cosine": 0.5,
+        "topic_nb": 0.5,
+        "brief_window": 0.45,
+        "topic_window": 0.3,
+        "window_nb": 0.25
+      },
+      "thresholds": {
+        "min_topic_similarity": 0.1,
+        "min_topic_nb_confidence": 0.2,
+        "min_topic_window_similarity": 0.08,
+        "min_window_nb_confidence": 0.2,
+        "min_semantic_score": 0.28
+      },
+      "window_limits": {
+        "min_duration": 20.0,
+        "max_duration": 30.0,
+        "boundary_contact_allowed": true
+      },
+      "idf_corpus_size": 43
+    },
+    "media": {
+      "id": "CLASS-169",
+      "duration": 169.0,
+      "segment_count": 28
+    },
+    "window_search": {
+      "total_built": 36,
+      "valid_count": 14,
+      "invalid_count": 22,
+      "windows": [
+        {
+          "window_id": "W01-04",
+          "segment_ids": [
+            "S01",
+            "S02",
+            "S03",
+            "S04"
+          ],
+          "start": 0.0,
+          "end": 25.0,
+          "duration": 25.0,
+          "valid": true,
+          "invalid_reasons": []
+        },
+        {
+          "window_id": "W02-05",
+          "segment_ids": [
+            "S02",
+            "S03",
+            "S04",
+            "S05"
+          ],
+          "start": 6.0,
+          "end": 31.5,
+          "duration": 25.5,
+          "valid": true,
+          "invalid_reasons": []
+        },
+        {
+          "window_id": "W03-06",
+          "segment_ids": [
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "start": 12.0,
+          "end": 38.0,
+          "duration": 26.0,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "student_voice",
+              "interval_id": "N1",
+              "interval_start": 33.0,
+              "interval_end": 35.0,
+              "overlap_start": 33.0,
+              "overlap_end": 35.0,
+              "reason": "صدای هنرجو هنگام پرسش"
+            }
+          ]
+        },
+        {
+          "window_id": "W04-06",
+          "segment_ids": [
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "start": 18.0,
+          "end": 38.0,
+          "duration": 20.0,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "student_voice",
+              "interval_id": "N1",
+              "interval_start": 33.0,
+              "interval_end": 35.0,
+              "overlap_start": 33.0,
+              "overlap_end": 35.0,
+              "reason": "صدای هنرجو هنگام پرسش"
+            }
+          ]
+        },
+        {
+          "window_id": "W04-07",
+          "segment_ids": [
+            "S04",
+            "S05",
+            "S06",
+            "S07"
+          ],
+          "start": 18.0,
+          "end": 44.5,
+          "duration": 26.5,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "forbidden",
+              "interval_id": "X1",
+              "interval_start": 40.0,
+              "interval_end": 43.0,
+              "overlap_start": 40.0,
+              "overlap_end": 43.0,
+              "reason": "عدم رضایت انتشار بخش لایو"
+            },
+            {
+              "kind": "student_voice",
+              "interval_id": "N1",
+              "interval_start": 33.0,
+              "interval_end": 35.0,
+              "overlap_start": 33.0,
+              "overlap_end": 35.0,
+              "reason": "صدای هنرجو هنگام پرسش"
+            }
+          ]
+        },
+        {
+          "window_id": "W05-08",
+          "segment_ids": [
+            "S05",
+            "S06",
+            "S07",
+            "S08"
+          ],
+          "start": 25.0,
+          "end": 51.0,
+          "duration": 26.0,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "forbidden",
+              "interval_id": "X1",
+              "interval_start": 40.0,
+              "interval_end": 43.0,
+              "overlap_start": 40.0,
+              "overlap_end": 43.0,
+              "reason": "عدم رضایت انتشار بخش لایو"
+            },
+            {
+              "kind": "student_voice",
+              "interval_id": "N1",
+              "interval_start": 33.0,
+              "interval_end": 35.0,
+              "overlap_start": 33.0,
+              "overlap_end": 35.0,
+              "reason": "صدای هنرجو هنگام پرسش"
+            }
+          ]
+        },
+        {
+          "window_id": "W06-09",
+          "segment_ids": [
+            "S06",
+            "S07",
+            "S08",
+            "S09"
+          ],
+          "start": 31.5,
+          "end": 57.0,
+          "duration": 25.5,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "forbidden",
+              "interval_id": "X1",
+              "interval_start": 40.0,
+              "interval_end": 43.0,
+              "overlap_start": 40.0,
+              "overlap_end": 43.0,
+              "reason": "عدم رضایت انتشار بخش لایو"
+            },
+            {
+              "kind": "student_voice",
+              "interval_id": "N1",
+              "interval_start": 33.0,
+              "interval_end": 35.0,
+              "overlap_start": 33.0,
+              "overlap_end": 35.0,
+              "reason": "صدای هنرجو هنگام پرسش"
+            }
+          ]
+        },
+        {
+          "window_id": "W07-10",
+          "segment_ids": [
+            "S07",
+            "S08",
+            "S09",
+            "S10"
+          ],
+          "start": 38.0,
+          "end": 63.5,
+          "duration": 25.5,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "forbidden",
+              "interval_id": "X1",
+              "interval_start": 40.0,
+              "interval_end": 43.0,
+              "overlap_start": 40.0,
+              "overlap_end": 43.0,
+              "reason": "عدم رضایت انتشار بخش لایو"
+            },
+            {
+              "kind": "forbidden",
+              "interval_id": "X2",
+              "interval_start": 58.5,
+              "interval_end": 61.5,
+              "overlap_start": 58.5,
+              "overlap_end": 61.5,
+              "reason": "عدم رضایت انتشار مثال شخصی"
+            }
+          ]
+        },
+        {
+          "window_id": "W08-11",
+          "segment_ids": [
+            "S08",
+            "S09",
+            "S10",
+            "S11"
+          ],
+          "start": 44.5,
+          "end": 70.0,
+          "duration": 25.5,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "forbidden",
+              "interval_id": "X2",
+              "interval_start": 58.5,
+              "interval_end": 61.5,
+              "overlap_start": 58.5,
+              "overlap_end": 61.5,
+              "reason": "عدم رضایت انتشار مثال شخصی"
+            }
+          ]
+        },
+        {
+          "window_id": "W09-12",
+          "segment_ids": [
+            "S09",
+            "S10",
+            "S11",
+            "S12"
+          ],
+          "start": 51.0,
+          "end": 75.0,
+          "duration": 24.0,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "forbidden",
+              "interval_id": "X2",
+              "interval_start": 58.5,
+              "interval_end": 61.5,
+              "overlap_start": 58.5,
+              "overlap_end": 61.5,
+              "reason": "عدم رضایت انتشار مثال شخصی"
+            }
+          ]
+        },
+        {
+          "window_id": "W10-13",
+          "segment_ids": [
+            "S10",
+            "S11",
+            "S12",
+            "S13"
+          ],
+          "start": 57.0,
+          "end": 81.5,
+          "duration": 24.5,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "forbidden",
+              "interval_id": "X2",
+              "interval_start": 58.5,
+              "interval_end": 61.5,
+              "overlap_start": 58.5,
+              "overlap_end": 61.5,
+              "reason": "عدم رضایت انتشار مثال شخصی"
+            }
+          ]
+        },
+        {
+          "window_id": "W11-14",
+          "segment_ids": [
+            "S11",
+            "S12",
+            "S13",
+            "S14"
+          ],
+          "start": 63.5,
+          "end": 88.0,
+          "duration": 24.5,
+          "valid": true,
+          "invalid_reasons": []
+        },
+        {
+          "window_id": "W12-15",
+          "segment_ids": [
+            "S12",
+            "S13",
+            "S14",
+            "S15"
+          ],
+          "start": 70.0,
+          "end": 95.0,
+          "duration": 25.0,
+          "valid": true,
+          "invalid_reasons": []
+        },
+        {
+          "window_id": "W13-15",
+          "segment_ids": [
+            "S13",
+            "S14",
+            "S15"
+          ],
+          "start": 75.0,
+          "end": 95.0,
+          "duration": 20.0,
+          "valid": true,
+          "invalid_reasons": []
+        },
+        {
+          "window_id": "W13-16",
+          "segment_ids": [
+            "S13",
+            "S14",
+            "S15",
+            "S16"
+          ],
+          "start": 75.0,
+          "end": 101.5,
+          "duration": 26.5,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "student_voice",
+              "interval_id": "N2",
+              "interval_start": 95.0,
+              "interval_end": 97.0,
+              "overlap_start": 95.0,
+              "overlap_end": 97.0,
+              "reason": "صدای هنرجو هنگام پرسش"
+            }
+          ]
+        },
+        {
+          "window_id": "W14-16",
+          "segment_ids": [
+            "S14",
+            "S15",
+            "S16"
+          ],
+          "start": 81.5,
+          "end": 101.5,
+          "duration": 20.0,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "student_voice",
+              "interval_id": "N2",
+              "interval_start": 95.0,
+              "interval_end": 97.0,
+              "overlap_start": 95.0,
+              "overlap_end": 97.0,
+              "reason": "صدای هنرجو هنگام پرسش"
+            }
+          ]
+        },
+        {
+          "window_id": "W14-17",
+          "segment_ids": [
+            "S14",
+            "S15",
+            "S16",
+            "S17"
+          ],
+          "start": 81.5,
+          "end": 107.5,
+          "duration": 26.0,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "student_voice",
+              "interval_id": "N2",
+              "interval_start": 95.0,
+              "interval_end": 97.0,
+              "overlap_start": 95.0,
+              "overlap_end": 97.0,
+              "reason": "صدای هنرجو هنگام پرسش"
+            }
+          ]
+        },
+        {
+          "window_id": "W15-18",
+          "segment_ids": [
+            "S15",
+            "S16",
+            "S17",
+            "S18"
+          ],
+          "start": 88.0,
+          "end": 113.0,
+          "duration": 25.0,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "student_voice",
+              "interval_id": "N2",
+              "interval_start": 95.0,
+              "interval_end": 97.0,
+              "overlap_start": 95.0,
+              "overlap_end": 97.0,
+              "reason": "صدای هنرجو هنگام پرسش"
+            }
+          ]
+        },
+        {
+          "window_id": "W16-19",
+          "segment_ids": [
+            "S16",
+            "S17",
+            "S18",
+            "S19"
+          ],
+          "start": 95.0,
+          "end": 118.5,
+          "duration": 23.5,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "student_voice",
+              "interval_id": "N2",
+              "interval_start": 95.0,
+              "interval_end": 97.0,
+              "overlap_start": 95.0,
+              "overlap_end": 97.0,
+              "reason": "صدای هنرجو هنگام پرسش"
+            }
+          ]
+        },
+        {
+          "window_id": "W16-20",
+          "segment_ids": [
+            "S16",
+            "S17",
+            "S18",
+            "S19",
+            "S20"
+          ],
+          "start": 95.0,
+          "end": 124.0,
+          "duration": 29.0,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "student_voice",
+              "interval_id": "N2",
+              "interval_start": 95.0,
+              "interval_end": 97.0,
+              "overlap_start": 95.0,
+              "overlap_end": 97.0,
+              "reason": "صدای هنرجو هنگام پرسش"
+            }
+          ]
+        },
+        {
+          "window_id": "W17-20",
+          "segment_ids": [
+            "S17",
+            "S18",
+            "S19",
+            "S20"
+          ],
+          "start": 101.5,
+          "end": 124.0,
+          "duration": 22.5,
+          "valid": true,
+          "invalid_reasons": []
+        },
+        {
+          "window_id": "W17-21",
+          "segment_ids": [
+            "S17",
+            "S18",
+            "S19",
+            "S20",
+            "S21"
+          ],
+          "start": 101.5,
+          "end": 129.5,
+          "duration": 28.0,
+          "valid": true,
+          "invalid_reasons": []
+        },
+        {
+          "window_id": "W18-21",
+          "segment_ids": [
+            "S18",
+            "S19",
+            "S20",
+            "S21"
+          ],
+          "start": 107.5,
+          "end": 129.5,
+          "duration": 22.0,
+          "valid": true,
+          "invalid_reasons": []
+        },
+        {
+          "window_id": "W18-22",
+          "segment_ids": [
+            "S18",
+            "S19",
+            "S20",
+            "S21",
+            "S22"
+          ],
+          "start": 107.5,
+          "end": 135.5,
+          "duration": 28.0,
+          "valid": true,
+          "invalid_reasons": []
+        },
+        {
+          "window_id": "W19-22",
+          "segment_ids": [
+            "S19",
+            "S20",
+            "S21",
+            "S22"
+          ],
+          "start": 113.0,
+          "end": 135.5,
+          "duration": 22.5,
+          "valid": true,
+          "invalid_reasons": []
+        },
+        {
+          "window_id": "W19-23",
+          "segment_ids": [
+            "S19",
+            "S20",
+            "S21",
+            "S22",
+            "S23"
+          ],
+          "start": 113.0,
+          "end": 141.5,
+          "duration": 28.5,
+          "valid": true,
+          "invalid_reasons": []
+        },
+        {
+          "window_id": "W20-23",
+          "segment_ids": [
+            "S20",
+            "S21",
+            "S22",
+            "S23"
+          ],
+          "start": 118.5,
+          "end": 141.5,
+          "duration": 23.0,
+          "valid": true,
+          "invalid_reasons": []
+        },
+        {
+          "window_id": "W20-24",
+          "segment_ids": [
+            "S20",
+            "S21",
+            "S22",
+            "S23",
+            "S24"
+          ],
+          "start": 118.5,
+          "end": 148.0,
+          "duration": 29.5,
+          "valid": true,
+          "invalid_reasons": []
+        },
+        {
+          "window_id": "W21-24",
+          "segment_ids": [
+            "S21",
+            "S22",
+            "S23",
+            "S24"
+          ],
+          "start": 124.0,
+          "end": 148.0,
+          "duration": 24.0,
+          "valid": true,
+          "invalid_reasons": []
+        },
+        {
+          "window_id": "W22-25",
+          "segment_ids": [
+            "S22",
+            "S23",
+            "S24",
+            "S25"
+          ],
+          "start": 129.5,
+          "end": 154.5,
+          "duration": 25.0,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "forbidden",
+              "interval_id": "X3",
+              "interval_start": 149.0,
+              "interval_end": 151.0,
+              "overlap_start": 149.0,
+              "overlap_end": 151.0,
+              "reason": "عدم رضایت انتشار"
+            }
+          ]
+        },
+        {
+          "window_id": "W22-26",
+          "segment_ids": [
+            "S22",
+            "S23",
+            "S24",
+            "S25",
+            "S26"
+          ],
+          "start": 129.5,
+          "end": 159.5,
+          "duration": 30.0,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "forbidden",
+              "interval_id": "X3",
+              "interval_start": 149.0,
+              "interval_end": 151.0,
+              "overlap_start": 149.0,
+              "overlap_end": 151.0,
+              "reason": "عدم رضایت انتشار"
+            }
+          ]
+        },
+        {
+          "window_id": "W23-26",
+          "segment_ids": [
+            "S23",
+            "S24",
+            "S25",
+            "S26"
+          ],
+          "start": 135.5,
+          "end": 159.5,
+          "duration": 24.0,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "forbidden",
+              "interval_id": "X3",
+              "interval_start": 149.0,
+              "interval_end": 151.0,
+              "overlap_start": 149.0,
+              "overlap_end": 151.0,
+              "reason": "عدم رضایت انتشار"
+            }
+          ]
+        },
+        {
+          "window_id": "W23-27",
+          "segment_ids": [
+            "S23",
+            "S24",
+            "S25",
+            "S26",
+            "S27"
+          ],
+          "start": 135.5,
+          "end": 165.0,
+          "duration": 29.5,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "forbidden",
+              "interval_id": "X3",
+              "interval_start": 149.0,
+              "interval_end": 151.0,
+              "overlap_start": 149.0,
+              "overlap_end": 151.0,
+              "reason": "عدم رضایت انتشار"
+            },
+            {
+              "kind": "student_voice",
+              "interval_id": "N3",
+              "interval_start": 160.5,
+              "interval_end": 162.5,
+              "overlap_start": 160.5,
+              "overlap_end": 162.5,
+              "reason": "صدای هنرجو هنگام پرسش"
+            }
+          ]
+        },
+        {
+          "window_id": "W24-27",
+          "segment_ids": [
+            "S24",
+            "S25",
+            "S26",
+            "S27"
+          ],
+          "start": 141.5,
+          "end": 165.0,
+          "duration": 23.5,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "forbidden",
+              "interval_id": "X3",
+              "interval_start": 149.0,
+              "interval_end": 151.0,
+              "overlap_start": 149.0,
+              "overlap_end": 151.0,
+              "reason": "عدم رضایت انتشار"
+            },
+            {
+              "kind": "student_voice",
+              "interval_id": "N3",
+              "interval_start": 160.5,
+              "interval_end": 162.5,
+              "overlap_start": 160.5,
+              "overlap_end": 162.5,
+              "reason": "صدای هنرجو هنگام پرسش"
+            }
+          ]
+        },
+        {
+          "window_id": "W24-28",
+          "segment_ids": [
+            "S24",
+            "S25",
+            "S26",
+            "S27",
+            "S28"
+          ],
+          "start": 141.5,
+          "end": 169.0,
+          "duration": 27.5,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "forbidden",
+              "interval_id": "X3",
+              "interval_start": 149.0,
+              "interval_end": 151.0,
+              "overlap_start": 149.0,
+              "overlap_end": 151.0,
+              "reason": "عدم رضایت انتشار"
+            },
+            {
+              "kind": "student_voice",
+              "interval_id": "N3",
+              "interval_start": 160.5,
+              "interval_end": 162.5,
+              "overlap_start": 160.5,
+              "overlap_end": 162.5,
+              "reason": "صدای هنرجو هنگام پرسش"
+            }
+          ]
+        },
+        {
+          "window_id": "W25-28",
+          "segment_ids": [
+            "S25",
+            "S26",
+            "S27",
+            "S28"
+          ],
+          "start": 148.0,
+          "end": 169.0,
+          "duration": 21.0,
+          "valid": false,
+          "invalid_reasons": [
+            {
+              "kind": "forbidden",
+              "interval_id": "X3",
+              "interval_start": 149.0,
+              "interval_end": 151.0,
+              "overlap_start": 149.0,
+              "overlap_end": 151.0,
+              "reason": "عدم رضایت انتشار"
+            },
+            {
+              "kind": "student_voice",
+              "interval_id": "N3",
+              "interval_start": 160.5,
+              "interval_end": 162.5,
+              "overlap_start": 160.5,
+              "overlap_end": 162.5,
+              "reason": "صدای هنرجو هنگام پرسش"
+            }
+          ]
+        }
+      ]
+    },
+    "syllabus_topics": [
+      {
+        "topic_id": "T1",
+        "title": "بیش‌برازش و منظم‌سازی (Overfitting & Regularization)"
+      },
+      {
+        "topic_id": "T2",
+        "title": "ارزیابی مدل در داده نامتوازن"
+      },
+      {
+        "topic_id": "T3",
+        "title": "مکانیزم توجه (Attention)"
+      },
+      {
+        "topic_id": "T4",
+        "title": "نزول گرادیان و نرخ یادگیری"
+      },
+      {
+        "topic_id": "T5",
+        "title": "اعتبارسنجی متقاطع (Cross-validation)"
+      }
+    ],
+    "summary": {
+      "brief_count": 2,
+      "ready_count": 2,
+      "unavailable_count": 0,
+      "served_count": 2,
+      "total_semantic_score": 0.991496,
+      "eligible_window_counts": {
+        "B1": 7,
+        "B2": 3
+      },
+      "overlap_free": true,
+      "distinct_topics": true,
+      "objective_order": [
+        "max_serviceable_brief_count",
+        "max_sum_semantic_score"
+      ]
+    },
+    "optimization": {
+      "objective_order": [
+        "max_serviceable_brief_count",
+        "max_sum_semantic_score"
+      ],
+      "served_count": 2,
+      "total_score": 0.991496,
+      "eligible_counts": {
+        "B1": 7,
+        "B2": 3
+      }
+    },
+    "briefs": {
+      "B1": {
+        "brief_id": "B1",
+        "title": "کنترل بیش‌برازش",
+        "request": "یک قطعه ۲۰ تا ۳۰ ثانیه‌ای می‌خواهم که توضیح دهد چرا مدل روی داده آموزش خیلی دقیق می‌شود ولی روی داده تست ضعیف است و چگونه با منظم‌سازی L2، حذف تصادفی (Dropout) و توقف زودهنگام می‌توان بیش‌برازش را کنترل کرد.",
+        "decision": "ready",
+        "reasons": [],
+        "reason_fa": null,
+        "matched_topic": {
+          "topic_id": "T1",
+          "title": "بیش‌برازش و منظم‌سازی (Overfitting & Regularization)",
+          "similarity": 0.316698,
+          "nb_posterior": 1.0,
+          "nb_confidence": 1.0,
+          "selection_score": 0.658349
+        },
+        "topic_confidence": 0.658349,
+        "topic_cosine_similarity": 0.316698,
+        "topic_nb_confidence": 1.0,
+        "topic_ranking": [
+          {
+            "topic_id": "T1",
+            "title": "بیش‌برازش و منظم‌سازی (Overfitting & Regularization)",
+            "similarity": 0.316698,
+            "nb_posterior": 1.0,
+            "nb_confidence": 1.0,
+            "selection_score": 0.658349
+          },
+          {
+            "topic_id": "T2",
+            "title": "ارزیابی مدل در داده نامتوازن",
+            "similarity": 0.058314,
+            "nb_posterior": 0.0,
+            "nb_confidence": 0.0,
+            "selection_score": 0.029157
+          },
+          {
+            "topic_id": "T3",
+            "title": "مکانیزم توجه (Attention)",
+            "similarity": 0.040838,
+            "nb_posterior": 0.0,
+            "nb_confidence": 0.0,
+            "selection_score": 0.020419
+          }
+        ],
+        "selection": {
+          "window_id": "W18-21",
+          "segment_ids": [
+            "S18",
+            "S19",
+            "S20",
+            "S21"
+          ],
+          "start": 107.5,
+          "end": 129.5,
+          "duration": 22.0,
+          "topic": {
+            "topic_id": "T1",
+            "title": "بیش‌برازش و منظم‌سازی (Overfitting & Regularization)"
+          },
+          "brief_window_similarity": 0.325311,
+          "topic_window_similarity": 0.418491,
+          "window_nb_posterior": 1.0,
+          "window_nb_confidence": 1.0,
+          "semantic_score": 0.521938,
+          "thresholds": {
+            "min_topic_similarity": 0.1,
+            "min_topic_nb_confidence": 0.2,
+            "min_topic_window_similarity": 0.08,
+            "min_window_nb_confidence": 0.2,
+            "min_semantic_score": 0.28,
+            "weights": {
+              "topic_cosine": 0.5,
+              "topic_nb": 0.5,
+              "brief_window": 0.45,
+              "topic_window": 0.3,
+              "window_nb": 0.25
+            }
+          },
+          "reason_fa": "پنجره W18-21 (22.0 ثانیه) معتبر است (بدون برخورد با زمان ممنوع یا صدای هنرجو، تماس مرزی مجاز)، با موضوع «بیش‌برازش و منظم‌سازی (Overfitting & Regularization)» هم‌راستاست (امتیاز ترکیبی موضوع 0.658 = شباهت برداری 0.317 + اطمینان طبقه‌بند Naive Bayes 1.000) و بالاترین امتیاز معنایی 0.522 را (شامل اطمینان Naive Bayes پنجره 1.000) در میان گزینه‌های بدون هم‌پوشانی و با موضوع مستقل دارد.",
+          "rejected_rival": {
+            "window_id": "W18-22",
+            "segment_ids": [
+              "S18",
+              "S19",
+              "S20",
+              "S21",
+              "S22"
+            ],
+            "start": 107.5,
+            "end": 135.5,
+            "duration": 28.0,
+            "valid": true,
+            "invalid_reasons": [],
+            "brief_window_similarity": 0.306322,
+            "topic_window_similarity": 0.395867,
+            "semantic_score": 0.506605,
+            "reason_code": "lower_semantic_score",
+            "reason_fa": "امتیاز معنایی 0.507 کمتر از گزینه انتخاب‌شده 0.522 است."
+          },
+          "caption": "شاهد از S18 تا S21: «جمع‌بندی: ترکیب منظم‌سازی L2، Dropout و توقف زودهنگام بیش‌برازش را کنترل می‌کند و تعمیم‌پذیری…»؛ موضوع: بیش‌برازش و منظم‌سازی (Overfitting & Regularization) برای سفارش «کنترل بیش‌برازش».",
+          "caption_word_count": 30,
+          "caption_max_words": 35,
+          "caption_source_segment_id": "S21",
+          "subtitle_file": "B1.srt",
+          "subtitle_cue_count": 4,
+          "subtitle_cues": [
+            {
+              "index": 1,
+              "segment_id": "S18",
+              "local_start": 0.0,
+              "local_end": 5.5
+            },
+            {
+              "index": 2,
+              "segment_id": "S19",
+              "local_start": 5.5,
+              "local_end": 11.0
+            },
+            {
+              "index": 3,
+              "segment_id": "S20",
+              "local_start": 11.0,
+              "local_end": 16.5
+            },
+            {
+              "index": 4,
+              "segment_id": "S21",
+              "local_start": 16.5,
+              "local_end": 22.0
+            }
+          ],
+          "subtitle_validation": {
+            "ok": true,
+            "errors": [],
+            "checks": {
+              "cue_count_equals_segment_count": true,
+              "local_time_starts_at_zero": true,
+              "final_length_equals_window_duration": true,
+              "no_overlap": true,
+              "continuous_timeline": true,
+              "text_alignment": true,
+              "caption_within_35_words": true
+            }
+          }
+        }
+      },
+      "B2": {
+        "brief_id": "B2",
+        "title": "ارزیابی مدل نامتوازن",
+        "request": "قطعه‌ای می‌خواهم که توضیح دهد چرا دقت (Accuracy) روی داده‌های نامتوازن گمراه‌کننده است و چگونه ماتریس درهم‌ریختگی، Precision، Recall و نمره F1 این مشکل را حل می‌کنند.",
+        "decision": "ready",
+        "reasons": [],
+        "reason_fa": null,
+        "matched_topic": {
+          "topic_id": "T2",
+          "title": "ارزیابی مدل در داده نامتوازن",
+          "similarity": 0.475431,
+          "nb_posterior": 1.0,
+          "nb_confidence": 1.0,
+          "selection_score": 0.737716
+        },
+        "topic_confidence": 0.737716,
+        "topic_cosine_similarity": 0.475431,
+        "topic_nb_confidence": 1.0,
+        "topic_ranking": [
+          {
+            "topic_id": "T2",
+            "title": "ارزیابی مدل در داده نامتوازن",
+            "similarity": 0.475431,
+            "nb_posterior": 1.0,
+            "nb_confidence": 1.0,
+            "selection_score": 0.737716
+          },
+          {
+            "topic_id": "T1",
+            "title": "بیش‌برازش و منظم‌سازی (Overfitting & Regularization)",
+            "similarity": 0.046877,
+            "nb_posterior": 0.0,
+            "nb_confidence": 0.0,
+            "selection_score": 0.023439
+          },
+          {
+            "topic_id": "T3",
+            "title": "مکانیزم توجه (Attention)",
+            "similarity": 0.032667,
+            "nb_posterior": 0.0,
+            "nb_confidence": 0.0,
+            "selection_score": 0.016334
+          }
+        ],
+        "selection": {
+          "window_id": "W13-15",
+          "segment_ids": [
+            "S13",
+            "S14",
+            "S15"
+          ],
+          "start": 75.0,
+          "end": 95.0,
+          "duration": 20.0,
+          "topic": {
+            "topic_id": "T2",
+            "title": "ارزیابی مدل در داده نامتوازن"
+          },
+          "brief_window_similarity": 0.238543,
+          "topic_window_similarity": 0.374046,
+          "window_nb_posterior": 1.0,
+          "window_nb_confidence": 1.0,
+          "semantic_score": 0.469558,
+          "thresholds": {
+            "min_topic_similarity": 0.1,
+            "min_topic_nb_confidence": 0.2,
+            "min_topic_window_similarity": 0.08,
+            "min_window_nb_confidence": 0.2,
+            "min_semantic_score": 0.28,
+            "weights": {
+              "topic_cosine": 0.5,
+              "topic_nb": 0.5,
+              "brief_window": 0.45,
+              "topic_window": 0.3,
+              "window_nb": 0.25
+            }
+          },
+          "reason_fa": "پنجره W13-15 (20.0 ثانیه) معتبر است (بدون برخورد با زمان ممنوع یا صدای هنرجو، تماس مرزی مجاز)، با موضوع «ارزیابی مدل در داده نامتوازن» هم‌راستاست (امتیاز ترکیبی موضوع 0.738 = شباهت برداری 0.475 + اطمینان طبقه‌بند Naive Bayes 1.000) و بالاترین امتیاز معنایی 0.470 را (شامل اطمینان Naive Bayes پنجره 1.000) در میان گزینه‌های بدون هم‌پوشانی و با موضوع مستقل دارد.",
+          "rejected_rival": {
+            "window_id": "W15-18",
+            "segment_ids": [
+              "S15",
+              "S16",
+              "S17",
+              "S18"
+            ],
+            "start": 88.0,
+            "end": 113.0,
+            "duration": 25.0,
+            "valid": false,
+            "invalid_reasons": [
+              {
+                "kind": "student_voice",
+                "interval_id": "N2",
+                "interval_start": 95.0,
+                "interval_end": 97.0,
+                "overlap_start": 95.0,
+                "overlap_end": 97.0,
+                "reason": "صدای هنرجو هنگام پرسش"
+              }
+            ],
+            "brief_window_similarity": 0.260965,
+            "topic_window_similarity": 0.405766,
+            "semantic_score": 0.489164,
+            "reason_code": "invalid_forbidden_or_voice_contact",
+            "reason_fa": "پنجره نامعتبر است: برخورد با صدای هنرجو N2 [95.0, 97.0)"
+          },
+          "caption": "شاهد از S13 تا S15: «دقت (Accuracy) در داده‌های نامتوازن گمراه‌کننده است؛ مثلاً اگر ۹۵ درصد نمونه‌ها منفی باشند،…»؛ موضوع: ارزیابی مدل در داده نامتوازن برای سفارش «ارزیابی مدل نامتوازن».",
+          "caption_word_count": 30,
+          "caption_max_words": 35,
+          "caption_source_segment_id": "S13",
+          "subtitle_file": "B2.srt",
+          "subtitle_cue_count": 3,
+          "subtitle_cues": [
+            {
+              "index": 1,
+              "segment_id": "S13",
+              "local_start": 0.0,
+              "local_end": 6.5
+            },
+            {
+              "index": 2,
+              "segment_id": "S14",
+              "local_start": 6.5,
+              "local_end": 13.0
+            },
+            {
+              "index": 3,
+              "segment_id": "S15",
+              "local_start": 13.0,
+              "local_end": 20.0
+            }
+          ],
+          "subtitle_validation": {
+            "ok": true,
+            "errors": [],
+            "checks": {
+              "cue_count_equals_segment_count": true,
+              "local_time_starts_at_zero": true,
+              "final_length_equals_window_duration": true,
+              "no_overlap": true,
+              "continuous_timeline": true,
+              "text_alignment": true,
+              "caption_within_35_words": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "orders": [
+    {
+      "order_id": "ORD-1001",
+      "vendor": "Pars Tools Co.",
+      "vendor_aliases": [
+        "شرکت ابزار پارس",
+        "شركة أدوات پارس",
+        "Pars Tools Co."
+      ],
+      "currency": "IRT",
+      "items": [
+        {
+          "item_id": "P1",
+          "description": "مته الماسه ۶ میلی‌متر",
+          "aliases": [
+            "متهٔ الماسی ۶ میلی‌متر",
+            "Diamond drill bit 6 mm"
+          ],
+          "quantity": 20,
+          "unit_price": 450000,
+          "sku": "PT-101"
+        },
+        {
+          "item_id": "P2",
+          "description": "پیچ خودکار ۴×۴۰",
+          "aliases": [
+            "پیچ خودکار سایز ۴ در ۴۰",
+            "Self-tapping screw 4x40"
+          ],
+          "quantity": 100,
+          "unit_price": 12000,
+          "sku": "PT-102"
+        },
+        {
+          "item_id": "P3",
+          "description": "چکش ۵۰۰ گرمی",
+          "aliases": [
+            "چکش ۵۰۰ گرم",
+            "مطرقة ۵۰۰ غرام",
+            "Hammer 500 g"
+          ],
+          "quantity": 6,
+          "unit_price": 850000,
+          "sku": "PT-103"
+        },
+        {
+          "item_id": "P4",
+          "description": "دستکش ایمنی",
+          "aliases": [
+            "دستکش ایمنی کار",
+            "قفازات واقية",
+            "Safety gloves"
+          ],
+          "quantity": 12,
+          "unit_price": 95000,
+          "sku": "PT-104"
+        }
+      ]
+    },
+    {
+      "order_id": "ORD-2002",
+      "vendor": "Al-Noor Stationery",
+      "vendor_aliases": [
+        "Al-Noor Stationery",
+        "مؤسسة النور للقرطاسیة",
+        "موسسه النور للقرطاسیه"
+      ],
+      "currency": "USD",
+      "items": [
+        {
+          "item_id": "S1",
+          "description": "دفتر یادداشت A5",
+          "aliases": [
+            "دفتر ملاحظات A5",
+            "A5 notebook"
+          ],
+          "quantity": 40,
+          "unit_price": 3.5,
+          "sku": "AN-201"
+        },
+        {
+          "item_id": "S2",
+          "description": "خودکار آبی",
+          "aliases": [
+            "قلم حبر أزرق",
+            "Blue pen"
+          ],
+          "quantity": 60,
+          "unit_price": 1.2,
+          "sku": "AN-202"
+        },
+        {
+          "item_id": "S3",
+          "description": "پوشه مقوایی",
+          "aliases": [
+            "پوشه مقوایی A4",
+            "ملف مقوى",
+            "Cardboard folder"
+          ],
+          "quantity": 25,
+          "unit_price": 2.0,
+          "sku": "AN-203"
+        },
+        {
+          "item_id": "S4",
+          "description": "منگنه رومیزی",
+          "aliases": [
+            "منگنه رومیزی فلزی",
+            "دباسة مكتبية",
+            "Desk stapler"
+          ],
+          "quantity": 10,
+          "unit_price": 6.75,
+          "sku": "AN-204"
+        }
+      ]
+    }
+  ],
+  "invoices": [
+    {
+      "file_id": "F1",
+      "text": "فاکتور فروش\nفروشنده: شرکت ابزار پارس\nشماره فاکتور: INV-1001\nشماره سفارش: ORD-1001\nارز: تومان\nاقلام:\n- مته الماسه سایز ۶ میلی‌متر | تعداد: ۵ | قیمت واحد: ۴۵۰٬۰۰۰\n- پیچ خودکار ۴ در ۴۰ | تعداد: ۳۰ | قیمت واحد: ۱۲٬۰۰۰\nجمع جزء: ۲٬۶۱۰٬۰۰۰\nتخفیف: ۱۵۰٬۰۰۰\nمالیات: ۰\nجمع کل: ۲٬۴۶۰٬۰۰۰"
+    },
+    {
+      "file_id": "F2",
+      "text": "فاتورة مبيعات\nالبائع: شركة أدوات پارس\nرقم الفاتورة: INV-1002\nرقم الطلب: ORD-1001\nالعملة: تومان\nالبنود:\n- مطرقة ۵۰۰ غرام | الكمية: ٢ | سعر الوحدة: ٨٥٠٬٠٠٠\n- قفازات واقية | الكمية: ٤ | سعر الوحدة: ٩٥٬٠٠٠\nالخصم: ٠\nالضريبة: ٢٠٨٬٠٠٠\nالإجمالي: ٢٬٢٨٨٬٠٠٠"
+    },
+    {
+      "file_id": "F3",
+      "text": "Invoice\nVendor: Pars Tools Co.\nInvoice No: INV-1001\nOrder No: ORD-1001\nCurrency: IRT\nItems:\n- Diamond drill bit 6 mm | Qty: 7 | Unit Price: 460,000\n- Self-tapping screw 4x40 | Qty: 30 | Unit Price: 12,000\nDiscount: 0\nTax: 0\nTotal: 3,580,000"
+    },
+    {
+      "file_id": "F4",
+      "text": "فاکتور فروش\nفروشنده: شرکت ابزار پارس\nشماره فاکتور: INV-1003\nشماره سفارش: ORD-1001\nارز: تومان\nاقلام:\n- مته الماسه ۶ میلی‌متری | تعداد: ۴ | قیمت واحد: ۴۵۰٬۰۰۰\n- پیچ خودکار سایز ۴×۴۰ | تعداد: ۲۰ | قیمت واحد: ۱۲٬۰۰۰\nتخفیف: ۰\nمالیات: ۰\nجمع کل: ۲٬۱۴۰٬۰۰۰"
+    },
+    {
+      "file_id": "F5",
+      "text": "Invoice\nVendor: Pars Tools Co.\nInvoice No: INV-1004\nOrder No: ORD-1001\nCurrency: IRT\nItems:\n- Hammer 500 g | Qty: 2 | Unit Price: 900,000\n- Safety gloves | Qty: 2 | Unit Price: 95,000\nDiscount: 0\nTax: 0\nTotal: 1,990,000"
+    },
+    {
+      "file_id": "F6",
+      "text": "فاکتور فروش\nفروشنده: شرکت ابزار پارس\nشماره فاکتور: INV-1005\nشماره سفارش: ORD-1001\nارز: تومان\nاقلام:\n- چکش ۵۰۰ گرمی | تعداد: ۵ | قیمت واحد: ۸۵۰٬۰۰۰\nتخفیف: ۰\nمالیات: ۰\nجمع کل: ۴٬۲۵۰٬۰۰۰"
+    },
+    {
+      "file_id": "F7",
+      "text": "فاتورة مبيعات\nالبائع: شركة أدوات پارس\nرقم الفاتورة: INV-1006\nرقم الطلب: ORD-1001\nالعملة: تومان\nالبنود:\n- مطرقة ۵۰۰ غرام | الكمية: ٤ | سعر الوحدة: ٨٥٠٬٠٠٠\n- قفازات واقية | الكمية: ٨ | سعر الوحدة: ٩٥٬٠٠٠\nالخصم: ١٦٠٬٠٠٠\nالضريبة: ٠\nالإجمالي: ٤٬٠٠٠٬٠٠٠"
+    },
+    {
+      "file_id": "F8",
+      "text": "Invoice\nVendor: Al-Noor Stationery\nInvoice No: AN-001\nOrder No: ORD-2002\nCurrency: USD\nItems:\n- A5 notebook | Qty: 15 | Unit Price: 3.50\n- Blue pen | Qty: 20 | Unit Price: 1.20\n- Cardboard folder | Qty: 5 | Unit Price: 2.00\n- Desk stapler | Qty: 2 | Unit Price: 6.75\nDiscount: 0\nTax: 1.50\nTotal: 101.50"
+    },
+    {
+      "file_id": "F9",
+      "text": "فاتورة مبيعات\nالبائع: مؤسسة النور للقرطاسیة\nرقم الفاتورة: AN-002\nرقم الطلب: ORD-2002\nالعملة: دولار\nالبنود:\n- دفتر ملاحظات A5 | الكمية: ١٠ | سعر الوحدة: ٣٫٥\n- قلم حبر أزرق | الكمية: ١٥ | سعر الوحدة: ١٫٢\nالخصم: ٣\nالضريبة: ٠\nالإجمالي: ٥٠"
+    },
+    {
+      "file_id": "F10",
+      "text": "فاکتور فروش\nفروشنده: Al-Noor Stationery\nشماره فاکتور: AN-003\nشماره سفارش: ORD-2002\nارز: دلار\nاقلام:\n- پوشه مقوایی A4 | تعداد: ۴ | قیمت واحد: نامشخص\n- منگنه رومیزی فلزی | تعداد: ۱ | قیمت واحد: ۶٫۷۵\nتخفیف: ۰\nمالیات: ۰\nجمع کل: ۱۴٫۷۵"
+    },
+    {
+      "file_id": "F11",
+      "text": "Invoice\nVendor: Al-Noor Stationery\nInvoice No: AN-004\nOrder No: ORD-2002\nCurrency: EUR\nItems:\n- A5 notebook | Qty: 5 | Unit Price: 3.50\n- Blue pen | Qty: 5 | Unit Price: 1.20\nDiscount: 0\nTax: 0\nTotal: 23.50"
+    },
+    {
+      "file_id": "F12",
+      "text": "فاکتور فروش\nفروشنده: Al-Noor Stationery\nشماره فاکتور: ناخوانا\nشماره سفارش: ORD-2002\nارز: دلار\nاقلام:\n- منگنه رومیزی فلزی | تعداد: ۲ | قیمت واحد: ۶٫۷۵\nتخفیف: ۰\nمالیات: ۰\nجمع کل: ۱۳٫۵۰"
+    }
+  ]
+}

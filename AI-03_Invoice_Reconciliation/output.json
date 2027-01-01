@@ -1,0 +1,3287 @@
+{
+  "decisions": {
+    "F1": "clean",
+    "F2": "clean",
+    "F3": "duplicate",
+    "F4": "review",
+    "F5": "review",
+    "F6": "review",
+    "F7": "clean",
+    "F8": "clean",
+    "F9": "clean",
+    "F10": "review",
+    "F11": "review",
+    "F12": "review"
+  },
+  "details": {
+    "schema_version": "ai03-output-v1",
+    "units": {
+      "amounts": "in the order's currency unit (tax and discount are absolute amounts, not percentages)",
+      "quantities": "item units (dimensionless numbers)",
+      "total_difference": "stated_total - computed_total, in order currency units",
+      "timestamps": "not applicable"
+    },
+    "semantic_matcher": {
+      "method": "hybrid semantic matcher: TF-IDF vector representation of character 3-grams + word unigrams/bigrams (embedding) + Multinomial Naive Bayes item classifier; deterministic color/material/numeric conflict guard",
+      "embedding_type": "TF-IDF char 3-grams + word unigrams/bigrams, cosine similarity",
+      "ml_classifier": {
+        "type": "MultinomialNaiveBayes",
+        "alpha": 1.0,
+        "features": "char 3-grams + word unigrams/bigrams",
+        "trained_on": "per-order item descriptions and aliases (labels = item_id)",
+        "training_mode": "fit at runtime on the input catalog; no fixed/precomputed predictions"
+      },
+      "embedding_weight": 0.6,
+      "naive_bayes_weight": 0.4,
+      "match_threshold": 0.5,
+      "ambiguity_margin": 0.02,
+      "fallback": "SKU exact match when SKU is present; no price/quantity guess from order"
+    },
+    "summary": {
+      "invoice_count": 12,
+      "decision_counts": {
+        "clean": 5,
+        "review": 6,
+        "duplicate": 1
+      },
+      "orders_final_balances": {
+        "ORD-1001": {
+          "P1": 15,
+          "P2": 70,
+          "P3": 0,
+          "P4": 0
+        },
+        "ORD-2002": {
+          "S1": 15,
+          "S2": 25,
+          "S3": 20,
+          "S4": 8
+        }
+      },
+      "reconstructable_from_clean_items": {
+        "ORD-1001": {
+          "ok": true,
+          "items": [
+            {
+              "item_id": "P1",
+              "ordered_quantity": 20,
+              "clean_invoiced_quantity": 5,
+              "final_remaining": 15,
+              "check_ordered_minus_clean_equals_remaining": true
+            },
+            {
+              "item_id": "P2",
+              "ordered_quantity": 100,
+              "clean_invoiced_quantity": 30,
+              "final_remaining": 70,
+              "check_ordered_minus_clean_equals_remaining": true
+            },
+            {
+              "item_id": "P3",
+              "ordered_quantity": 6,
+              "clean_invoiced_quantity": 6,
+              "final_remaining": 0,
+              "check_ordered_minus_clean_equals_remaining": true
+            },
+            {
+              "item_id": "P4",
+              "ordered_quantity": 12,
+              "clean_invoiced_quantity": 12,
+              "final_remaining": 0,
+              "check_ordered_minus_clean_equals_remaining": true
+            }
+          ]
+        },
+        "ORD-2002": {
+          "ok": true,
+          "items": [
+            {
+              "item_id": "S1",
+              "ordered_quantity": 40,
+              "clean_invoiced_quantity": 25,
+              "final_remaining": 15,
+              "check_ordered_minus_clean_equals_remaining": true
+            },
+            {
+              "item_id": "S2",
+              "ordered_quantity": 60,
+              "clean_invoiced_quantity": 35,
+              "final_remaining": 25,
+              "check_ordered_minus_clean_equals_remaining": true
+            },
+            {
+              "item_id": "S3",
+              "ordered_quantity": 25,
+              "clean_invoiced_quantity": 5,
+              "final_remaining": 20,
+              "check_ordered_minus_clean_equals_remaining": true
+            },
+            {
+              "item_id": "S4",
+              "ordered_quantity": 10,
+              "clean_invoiced_quantity": 2,
+              "final_remaining": 8,
+              "check_ordered_minus_clean_equals_remaining": true
+            }
+          ]
+        }
+      }
+    },
+    "invoices": {
+      "F1": {
+        "file_id": "F1",
+        "input_index": 0,
+        "decision": "clean",
+        "reasons": [],
+        "errors": [],
+        "duplicate_of": null,
+        "duplicate_key": {
+          "vendor": "pars tools co",
+          "invoice_no": "INV-1001"
+        },
+        "extracted": {
+          "vendor": {
+            "value": "شرکت ابزار پارس",
+            "readable": true,
+            "evidence": "فروشنده: شرکت ابزار پارس",
+            "canonical_key_vendor": "pars tools co"
+          },
+          "invoice_no": {
+            "value": "INV-1001",
+            "readable": true,
+            "raw": "INV-1001",
+            "evidence": "شماره فاکتور: INV-1001"
+          },
+          "order_no": {
+            "value": "ORD-1001",
+            "readable": true,
+            "raw": "ORD-1001",
+            "evidence": "شماره سفارش: ORD-1001"
+          },
+          "currency": {
+            "value": "IRT",
+            "readable": true,
+            "raw": "تومان",
+            "evidence": "ارز: تومان",
+            "order_currency": "IRT"
+          },
+          "items": [
+            {
+              "line_no": 1,
+              "description": "مته الماسه سایز 6 میلیمتر",
+              "description_raw": "مته الماسه سایز 6 میلیمتر",
+              "qty": 5,
+              "unit_price": 450000,
+              "qty_raw": "5",
+              "unit_price_raw": "450٬000",
+              "sku_raw": null,
+              "evidence": "- مته الماسه سایز ۶ میلی‌متر | تعداد: ۵ | قیمت واحد: ۴۵۰٬۰۰۰",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "P1",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 0.8882,
+                "margin": 0.8882,
+                "ambiguous": false,
+                "embedding_score": 0.8136,
+                "naive_bayes_posterior": 1.0,
+                "classifier_top": "P1",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "P1",
+                    "score": 0.8882,
+                    "embedding_score": 0.8136,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P2",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P4",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "P1",
+                    "score": 0.8136,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P2",
+                    "score": 0.1995,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P3",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            },
+            {
+              "line_no": 2,
+              "description": "پیچ خودکار 4 در 40",
+              "description_raw": "پیچ خودکار 4 در 40",
+              "qty": 30,
+              "unit_price": 12000,
+              "qty_raw": "30",
+              "unit_price_raw": "12٬000",
+              "sku_raw": null,
+              "evidence": "- پیچ خودکار ۴ در ۴۰ | تعداد: ۳۰ | قیمت واحد: ۱۲٬۰۰۰",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "P2",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 0.8927,
+                "margin": 0.8506,
+                "ambiguous": false,
+                "embedding_score": 0.8211,
+                "naive_bayes_posterior": 1.0,
+                "classifier_top": "P2",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "P2",
+                    "score": 0.8927,
+                    "embedding_score": 0.8211,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P4",
+                    "score": 0.0421,
+                    "embedding_score": 0.0701,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P3",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "P2",
+                    "score": 0.8211,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P4",
+                    "score": 0.0701,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P1",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            }
+          ],
+          "discount": {
+            "value": 150000,
+            "present": true,
+            "default_zero": false,
+            "raw": "150٬000",
+            "evidence": "تخفیف: ۱۵۰٬۰۰۰"
+          },
+          "tax": {
+            "value": 0,
+            "present": true,
+            "default_zero": false,
+            "raw": "0",
+            "evidence": "مالیات: ۰"
+          },
+          "stated_total": {
+            "value": 2460000,
+            "raw": "2٬460٬000",
+            "evidence": "جمع کل: ۲٬۴۶۰٬۰۰۰"
+          }
+        },
+        "line_checks": [
+          {
+            "line_no": 1,
+            "description": "مته الماسه سایز 6 میلیمتر",
+            "matched_item_id": "P1",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 0.8882,
+            "qty": 5,
+            "unit_price": 450000,
+            "order_unit_price": 450000,
+            "price_match": true,
+            "remaining_before": 20,
+            "qty_within_remaining": true
+          },
+          {
+            "line_no": 2,
+            "description": "پیچ خودکار 4 در 40",
+            "matched_item_id": "P2",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 0.8927,
+            "qty": 30,
+            "unit_price": 12000,
+            "order_unit_price": 12000,
+            "price_match": true,
+            "remaining_before": 100,
+            "qty_within_remaining": true
+          }
+        ],
+        "aggregate_checks": [
+          {
+            "item_id": "P1",
+            "total_qty_in_invoice": 5,
+            "remaining_before": 20,
+            "within_remaining": true
+          },
+          {
+            "item_id": "P2",
+            "total_qty_in_invoice": 30,
+            "remaining_before": 100,
+            "within_remaining": true
+          }
+        ],
+        "computed_total": 2460000,
+        "stated_total": 2460000,
+        "total_difference_definition": "stated_total - computed_total",
+        "total_difference": 0,
+        "balance_before": {
+          "P1": 20,
+          "P2": 100,
+          "P3": 6,
+          "P4": 12
+        },
+        "balance_after": {
+          "P1": 15,
+          "P2": 70,
+          "P3": 6,
+          "P4": 12
+        },
+        "balance_effect": [
+          {
+            "item_id": "P1",
+            "qty_consumed": 5,
+            "remaining_before": 20,
+            "remaining_after": 15
+          },
+          {
+            "item_id": "P2",
+            "qty_consumed": 30,
+            "remaining_before": 100,
+            "remaining_after": 70
+          }
+        ],
+        "referenced_order_id": "ORD-1001",
+        "semantic_fallback_flag": false
+      },
+      "F2": {
+        "file_id": "F2",
+        "input_index": 1,
+        "decision": "clean",
+        "reasons": [],
+        "errors": [],
+        "duplicate_of": null,
+        "duplicate_key": {
+          "vendor": "pars tools co",
+          "invoice_no": "INV-1002"
+        },
+        "extracted": {
+          "vendor": {
+            "value": "شرکه ادوات پارس",
+            "readable": true,
+            "evidence": "البائع: شركة أدوات پارس",
+            "canonical_key_vendor": "pars tools co"
+          },
+          "invoice_no": {
+            "value": "INV-1002",
+            "readable": true,
+            "raw": "INV-1002",
+            "evidence": "رقم الفاتورة: INV-1002"
+          },
+          "order_no": {
+            "value": "ORD-1001",
+            "readable": true,
+            "raw": "ORD-1001",
+            "evidence": "رقم الطلب: ORD-1001"
+          },
+          "currency": {
+            "value": "IRT",
+            "readable": true,
+            "raw": "تومان",
+            "evidence": "العملة: تومان",
+            "order_currency": "IRT"
+          },
+          "items": [
+            {
+              "line_no": 1,
+              "description": "مطرقه 500 غرام",
+              "description_raw": "مطرقه 500 غرام",
+              "qty": 2,
+              "unit_price": 850000,
+              "qty_raw": "2",
+              "unit_price_raw": "850٬000",
+              "sku_raw": null,
+              "evidence": "- مطرقة ۵۰۰ غرام | الكمية: ٢ | سعر الوحدة: ٨٥٠٬٠٠٠",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "P3",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 1.0,
+                "margin": 1.0,
+                "ambiguous": false,
+                "embedding_score": 1.0,
+                "naive_bayes_posterior": 1.0,
+                "classifier_top": "P3",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "P3",
+                    "score": 1.0,
+                    "embedding_score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P4",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P1",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "P3",
+                    "score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P1",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P2",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            },
+            {
+              "line_no": 2,
+              "description": "قفازات واقیه",
+              "description_raw": "قفازات واقیه",
+              "qty": 4,
+              "unit_price": 95000,
+              "qty_raw": "4",
+              "unit_price_raw": "95٬000",
+              "sku_raw": null,
+              "evidence": "- قفازات واقية | الكمية: ٤ | سعر الوحدة: ٩٥٬٠٠٠",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "P4",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 1.0,
+                "margin": 0.9999,
+                "ambiguous": false,
+                "embedding_score": 1.0,
+                "naive_bayes_posterior": 0.9999,
+                "classifier_top": "P4",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "P4",
+                    "score": 1.0,
+                    "embedding_score": 1.0,
+                    "naive_bayes_posterior": 0.9999
+                  },
+                  {
+                    "item_id": "P3",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0001
+                  },
+                  {
+                    "item_id": "P1",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "P4",
+                    "score": 1.0,
+                    "naive_bayes_posterior": 0.9999
+                  },
+                  {
+                    "item_id": "P1",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P2",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            }
+          ],
+          "discount": {
+            "value": 0,
+            "present": true,
+            "default_zero": false,
+            "raw": "0",
+            "evidence": "الخصم: ٠"
+          },
+          "tax": {
+            "value": 208000,
+            "present": true,
+            "default_zero": false,
+            "raw": "208٬000",
+            "evidence": "الضريبة: ٢٠٨٬٠٠٠"
+          },
+          "stated_total": {
+            "value": 2288000,
+            "raw": "2٬288٬000",
+            "evidence": "الإجمالي: ٢٬٢٨٨٬٠٠٠"
+          }
+        },
+        "line_checks": [
+          {
+            "line_no": 1,
+            "description": "مطرقه 500 غرام",
+            "matched_item_id": "P3",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 1.0,
+            "qty": 2,
+            "unit_price": 850000,
+            "order_unit_price": 850000,
+            "price_match": true,
+            "remaining_before": 6,
+            "qty_within_remaining": true
+          },
+          {
+            "line_no": 2,
+            "description": "قفازات واقیه",
+            "matched_item_id": "P4",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 1.0,
+            "qty": 4,
+            "unit_price": 95000,
+            "order_unit_price": 95000,
+            "price_match": true,
+            "remaining_before": 12,
+            "qty_within_remaining": true
+          }
+        ],
+        "aggregate_checks": [
+          {
+            "item_id": "P3",
+            "total_qty_in_invoice": 2,
+            "remaining_before": 6,
+            "within_remaining": true
+          },
+          {
+            "item_id": "P4",
+            "total_qty_in_invoice": 4,
+            "remaining_before": 12,
+            "within_remaining": true
+          }
+        ],
+        "computed_total": 2288000,
+        "stated_total": 2288000,
+        "total_difference_definition": "stated_total - computed_total",
+        "total_difference": 0,
+        "balance_before": {
+          "P1": 15,
+          "P2": 70,
+          "P3": 6,
+          "P4": 12
+        },
+        "balance_after": {
+          "P1": 15,
+          "P2": 70,
+          "P3": 4,
+          "P4": 8
+        },
+        "balance_effect": [
+          {
+            "item_id": "P3",
+            "qty_consumed": 2,
+            "remaining_before": 6,
+            "remaining_after": 4
+          },
+          {
+            "item_id": "P4",
+            "qty_consumed": 4,
+            "remaining_before": 12,
+            "remaining_after": 8
+          }
+        ],
+        "referenced_order_id": "ORD-1001",
+        "semantic_fallback_flag": false
+      },
+      "F3": {
+        "file_id": "F3",
+        "input_index": 2,
+        "decision": "duplicate",
+        "reasons": [
+          "duplicate_vendor_invoice",
+          "unit_price_mismatch"
+        ],
+        "errors": [
+          {
+            "code": "duplicate_vendor_invoice",
+            "field": "vendor+invoice_no",
+            "message_fa": "ترکیب فروشنده و شماره فاکتور در سند قبلی تکرار شده است؛ تصمیم بر تکرار اولویت دارد.",
+            "evidence": "Invoice No: INV-1001",
+            "duplicate_of": "F1",
+            "duplicate_key": {
+              "vendor": "pars tools co",
+              "invoice_no": "INV-1001"
+            }
+          },
+          {
+            "code": "unit_price_mismatch",
+            "field": "items[1].unit_price",
+            "message_fa": "قیمت واحد قلم با قیمت سفارش نمی‌خواند.",
+            "evidence": "- Diamond drill bit 6 mm | Qty: 7 | Unit Price: 460,000",
+            "item_id": "P1",
+            "expected": 450000,
+            "actual": 460000,
+            "difference": 10000
+          }
+        ],
+        "duplicate_of": "F1",
+        "duplicate_key": {
+          "vendor": "pars tools co",
+          "invoice_no": "INV-1001"
+        },
+        "extracted": {
+          "vendor": {
+            "value": "Pars Tools Co.",
+            "readable": true,
+            "evidence": "Vendor: Pars Tools Co.",
+            "canonical_key_vendor": "pars tools co"
+          },
+          "invoice_no": {
+            "value": "INV-1001",
+            "readable": true,
+            "raw": "INV-1001",
+            "evidence": "Invoice No: INV-1001"
+          },
+          "order_no": {
+            "value": "ORD-1001",
+            "readable": true,
+            "raw": "ORD-1001",
+            "evidence": "Order No: ORD-1001"
+          },
+          "currency": {
+            "value": "IRT",
+            "readable": true,
+            "raw": "IRT",
+            "evidence": "Currency: IRT",
+            "order_currency": "IRT"
+          },
+          "items": [
+            {
+              "line_no": 1,
+              "description": "Diamond drill bit 6 mm",
+              "description_raw": "Diamond drill bit 6 mm",
+              "qty": 7,
+              "unit_price": 460000,
+              "qty_raw": "7",
+              "unit_price_raw": "460,000",
+              "sku_raw": null,
+              "evidence": "- Diamond drill bit 6 mm | Qty: 7 | Unit Price: 460,000",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "P1",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 1.0,
+                "margin": 1.0,
+                "ambiguous": false,
+                "embedding_score": 1.0,
+                "naive_bayes_posterior": 1.0,
+                "classifier_top": "P1",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "P1",
+                    "score": 1.0,
+                    "embedding_score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P4",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P3",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "P1",
+                    "score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P2",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P3",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            },
+            {
+              "line_no": 2,
+              "description": "Self-tapping screw 4x40",
+              "description_raw": "Self-tapping screw 4x40",
+              "qty": 30,
+              "unit_price": 12000,
+              "qty_raw": "30",
+              "unit_price_raw": "12,000",
+              "sku_raw": null,
+              "evidence": "- Self-tapping screw 4x40 | Qty: 30 | Unit Price: 12,000",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "P2",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 1.0,
+                "margin": 1.0,
+                "ambiguous": false,
+                "embedding_score": 1.0,
+                "naive_bayes_posterior": 1.0,
+                "classifier_top": "P2",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "P2",
+                    "score": 1.0,
+                    "embedding_score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P4",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P3",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "P2",
+                    "score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P1",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P3",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            }
+          ],
+          "discount": {
+            "value": 0,
+            "present": true,
+            "default_zero": false,
+            "raw": "0",
+            "evidence": "Discount: 0"
+          },
+          "tax": {
+            "value": 0,
+            "present": true,
+            "default_zero": false,
+            "raw": "0",
+            "evidence": "Tax: 0"
+          },
+          "stated_total": {
+            "value": 3580000,
+            "raw": "3,580,000",
+            "evidence": "Total: 3,580,000"
+          }
+        },
+        "line_checks": [
+          {
+            "line_no": 1,
+            "description": "Diamond drill bit 6 mm",
+            "matched_item_id": "P1",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 1.0,
+            "qty": 7,
+            "unit_price": 460000,
+            "order_unit_price": 450000,
+            "price_match": false,
+            "remaining_before": 15,
+            "qty_within_remaining": true
+          },
+          {
+            "line_no": 2,
+            "description": "Self-tapping screw 4x40",
+            "matched_item_id": "P2",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 1.0,
+            "qty": 30,
+            "unit_price": 12000,
+            "order_unit_price": 12000,
+            "price_match": true,
+            "remaining_before": 70,
+            "qty_within_remaining": true
+          }
+        ],
+        "aggregate_checks": [
+          {
+            "item_id": "P1",
+            "total_qty_in_invoice": 7,
+            "remaining_before": 15,
+            "within_remaining": true
+          },
+          {
+            "item_id": "P2",
+            "total_qty_in_invoice": 30,
+            "remaining_before": 70,
+            "within_remaining": true
+          }
+        ],
+        "computed_total": 3580000,
+        "stated_total": 3580000,
+        "total_difference_definition": "stated_total - computed_total",
+        "total_difference": 0,
+        "balance_before": {
+          "P1": 15,
+          "P2": 70,
+          "P3": 4,
+          "P4": 8
+        },
+        "balance_after": {
+          "P1": 15,
+          "P2": 70,
+          "P3": 4,
+          "P4": 8
+        },
+        "balance_effect": "none_duplicate",
+        "referenced_order_id": "ORD-1001",
+        "semantic_fallback_flag": false
+      },
+      "F4": {
+        "file_id": "F4",
+        "input_index": 3,
+        "decision": "review",
+        "reasons": [
+          "total_mismatch"
+        ],
+        "errors": [
+          {
+            "code": "total_mismatch",
+            "field": "total",
+            "message_fa": "جمع کل اعلام‌شده با محاسبه تعداد×قیمت واحد منهای تخفیف به‌علاوه مالیات برابر نیست.",
+            "evidence": "جمع کل: ۲٬۱۴۰٬۰۰۰",
+            "stated_total": 2140000,
+            "computed_total": 2040000,
+            "difference_stated_minus_computed": 100000
+          }
+        ],
+        "duplicate_of": null,
+        "duplicate_key": {
+          "vendor": "pars tools co",
+          "invoice_no": "INV-1003"
+        },
+        "extracted": {
+          "vendor": {
+            "value": "شرکت ابزار پارس",
+            "readable": true,
+            "evidence": "فروشنده: شرکت ابزار پارس",
+            "canonical_key_vendor": "pars tools co"
+          },
+          "invoice_no": {
+            "value": "INV-1003",
+            "readable": true,
+            "raw": "INV-1003",
+            "evidence": "شماره فاکتور: INV-1003"
+          },
+          "order_no": {
+            "value": "ORD-1001",
+            "readable": true,
+            "raw": "ORD-1001",
+            "evidence": "شماره سفارش: ORD-1001"
+          },
+          "currency": {
+            "value": "IRT",
+            "readable": true,
+            "raw": "تومان",
+            "evidence": "ارز: تومان",
+            "order_currency": "IRT"
+          },
+          "items": [
+            {
+              "line_no": 1,
+              "description": "مته الماسه 6 میلیمتری",
+              "description_raw": "مته الماسه 6 میلیمتری",
+              "qty": 4,
+              "unit_price": 450000,
+              "qty_raw": "4",
+              "unit_price_raw": "450٬000",
+              "sku_raw": null,
+              "evidence": "- مته الماسه ۶ میلی‌متری | تعداد: ۴ | قیمت واحد: ۴۵۰٬۰۰۰",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "P1",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 0.8897,
+                "margin": 0.8897,
+                "ambiguous": false,
+                "embedding_score": 0.8161,
+                "naive_bayes_posterior": 1.0,
+                "classifier_top": "P1",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "P1",
+                    "score": 0.8897,
+                    "embedding_score": 0.8161,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P4",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P3",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "P1",
+                    "score": 0.8161,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P2",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P3",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            },
+            {
+              "line_no": 2,
+              "description": "پیچ خودکار سایز 4×40",
+              "description_raw": "پیچ خودکار سایز 4×40",
+              "qty": 20,
+              "unit_price": 12000,
+              "qty_raw": "20",
+              "unit_price_raw": "12٬000",
+              "sku_raw": null,
+              "evidence": "- پیچ خودکار سایز ۴×۴۰ | تعداد: ۲۰ | قیمت واحد: ۱۲٬۰۰۰",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "P2",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 0.921,
+                "margin": 0.8811,
+                "ambiguous": false,
+                "embedding_score": 0.8684,
+                "naive_bayes_posterior": 1.0,
+                "classifier_top": "P2",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "P2",
+                    "score": 0.921,
+                    "embedding_score": 0.8684,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P4",
+                    "score": 0.0399,
+                    "embedding_score": 0.0666,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P3",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "P2",
+                    "score": 0.8684,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P4",
+                    "score": 0.0666,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P1",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            }
+          ],
+          "discount": {
+            "value": 0,
+            "present": true,
+            "default_zero": false,
+            "raw": "0",
+            "evidence": "تخفیف: ۰"
+          },
+          "tax": {
+            "value": 0,
+            "present": true,
+            "default_zero": false,
+            "raw": "0",
+            "evidence": "مالیات: ۰"
+          },
+          "stated_total": {
+            "value": 2140000,
+            "raw": "2٬140٬000",
+            "evidence": "جمع کل: ۲٬۱۴۰٬۰۰۰"
+          }
+        },
+        "line_checks": [
+          {
+            "line_no": 1,
+            "description": "مته الماسه 6 میلیمتری",
+            "matched_item_id": "P1",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 0.8897,
+            "qty": 4,
+            "unit_price": 450000,
+            "order_unit_price": 450000,
+            "price_match": true,
+            "remaining_before": 15,
+            "qty_within_remaining": true
+          },
+          {
+            "line_no": 2,
+            "description": "پیچ خودکار سایز 4×40",
+            "matched_item_id": "P2",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 0.921,
+            "qty": 20,
+            "unit_price": 12000,
+            "order_unit_price": 12000,
+            "price_match": true,
+            "remaining_before": 70,
+            "qty_within_remaining": true
+          }
+        ],
+        "aggregate_checks": [
+          {
+            "item_id": "P1",
+            "total_qty_in_invoice": 4,
+            "remaining_before": 15,
+            "within_remaining": true
+          },
+          {
+            "item_id": "P2",
+            "total_qty_in_invoice": 20,
+            "remaining_before": 70,
+            "within_remaining": true
+          }
+        ],
+        "computed_total": 2040000,
+        "stated_total": 2140000,
+        "total_difference_definition": "stated_total - computed_total",
+        "total_difference": 100000,
+        "balance_before": {
+          "P1": 15,
+          "P2": 70,
+          "P3": 4,
+          "P4": 8
+        },
+        "balance_after": {
+          "P1": 15,
+          "P2": 70,
+          "P3": 4,
+          "P4": 8
+        },
+        "balance_effect": "none_review",
+        "referenced_order_id": "ORD-1001",
+        "semantic_fallback_flag": false
+      },
+      "F5": {
+        "file_id": "F5",
+        "input_index": 4,
+        "decision": "review",
+        "reasons": [
+          "unit_price_mismatch"
+        ],
+        "errors": [
+          {
+            "code": "unit_price_mismatch",
+            "field": "items[1].unit_price",
+            "message_fa": "قیمت واحد قلم با قیمت سفارش نمی‌خواند.",
+            "evidence": "- Hammer 500 g | Qty: 2 | Unit Price: 900,000",
+            "item_id": "P3",
+            "expected": 850000,
+            "actual": 900000,
+            "difference": 50000
+          }
+        ],
+        "duplicate_of": null,
+        "duplicate_key": {
+          "vendor": "pars tools co",
+          "invoice_no": "INV-1004"
+        },
+        "extracted": {
+          "vendor": {
+            "value": "Pars Tools Co.",
+            "readable": true,
+            "evidence": "Vendor: Pars Tools Co.",
+            "canonical_key_vendor": "pars tools co"
+          },
+          "invoice_no": {
+            "value": "INV-1004",
+            "readable": true,
+            "raw": "INV-1004",
+            "evidence": "Invoice No: INV-1004"
+          },
+          "order_no": {
+            "value": "ORD-1001",
+            "readable": true,
+            "raw": "ORD-1001",
+            "evidence": "Order No: ORD-1001"
+          },
+          "currency": {
+            "value": "IRT",
+            "readable": true,
+            "raw": "IRT",
+            "evidence": "Currency: IRT",
+            "order_currency": "IRT"
+          },
+          "items": [
+            {
+              "line_no": 1,
+              "description": "Hammer 500 g",
+              "description_raw": "Hammer 500 g",
+              "qty": 2,
+              "unit_price": 900000,
+              "qty_raw": "2",
+              "unit_price_raw": "900,000",
+              "sku_raw": null,
+              "evidence": "- Hammer 500 g | Qty: 2 | Unit Price: 900,000",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "P3",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 1.0,
+                "margin": 1.0,
+                "ambiguous": false,
+                "embedding_score": 1.0,
+                "naive_bayes_posterior": 1.0,
+                "classifier_top": "P3",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "P3",
+                    "score": 1.0,
+                    "embedding_score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P4",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P1",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "P3",
+                    "score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P1",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P2",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            },
+            {
+              "line_no": 2,
+              "description": "Safety gloves",
+              "description_raw": "Safety gloves",
+              "qty": 2,
+              "unit_price": 95000,
+              "qty_raw": "2",
+              "unit_price_raw": "95,000",
+              "sku_raw": null,
+              "evidence": "- Safety gloves | Qty: 2 | Unit Price: 95,000",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "P4",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 1.0,
+                "margin": 1.0,
+                "ambiguous": false,
+                "embedding_score": 1.0,
+                "naive_bayes_posterior": 1.0,
+                "classifier_top": "P4",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "P4",
+                    "score": 1.0,
+                    "embedding_score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P3",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P1",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "P4",
+                    "score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P1",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P2",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            }
+          ],
+          "discount": {
+            "value": 0,
+            "present": true,
+            "default_zero": false,
+            "raw": "0",
+            "evidence": "Discount: 0"
+          },
+          "tax": {
+            "value": 0,
+            "present": true,
+            "default_zero": false,
+            "raw": "0",
+            "evidence": "Tax: 0"
+          },
+          "stated_total": {
+            "value": 1990000,
+            "raw": "1,990,000",
+            "evidence": "Total: 1,990,000"
+          }
+        },
+        "line_checks": [
+          {
+            "line_no": 1,
+            "description": "Hammer 500 g",
+            "matched_item_id": "P3",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 1.0,
+            "qty": 2,
+            "unit_price": 900000,
+            "order_unit_price": 850000,
+            "price_match": false,
+            "remaining_before": 4,
+            "qty_within_remaining": true
+          },
+          {
+            "line_no": 2,
+            "description": "Safety gloves",
+            "matched_item_id": "P4",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 1.0,
+            "qty": 2,
+            "unit_price": 95000,
+            "order_unit_price": 95000,
+            "price_match": true,
+            "remaining_before": 8,
+            "qty_within_remaining": true
+          }
+        ],
+        "aggregate_checks": [
+          {
+            "item_id": "P3",
+            "total_qty_in_invoice": 2,
+            "remaining_before": 4,
+            "within_remaining": true
+          },
+          {
+            "item_id": "P4",
+            "total_qty_in_invoice": 2,
+            "remaining_before": 8,
+            "within_remaining": true
+          }
+        ],
+        "computed_total": 1990000,
+        "stated_total": 1990000,
+        "total_difference_definition": "stated_total - computed_total",
+        "total_difference": 0,
+        "balance_before": {
+          "P1": 15,
+          "P2": 70,
+          "P3": 4,
+          "P4": 8
+        },
+        "balance_after": {
+          "P1": 15,
+          "P2": 70,
+          "P3": 4,
+          "P4": 8
+        },
+        "balance_effect": "none_review",
+        "referenced_order_id": "ORD-1001",
+        "semantic_fallback_flag": false
+      },
+      "F6": {
+        "file_id": "F6",
+        "input_index": 5,
+        "decision": "review",
+        "reasons": [
+          "quantity_exceeds_remaining"
+        ],
+        "errors": [
+          {
+            "code": "quantity_exceeds_remaining",
+            "field": "items[1].qty",
+            "message_fa": "تعداد قلم از مانده همان قلم پیش از این فاکتور بیشتر است.",
+            "evidence": "- چکش ۵۰۰ گرمی | تعداد: ۵ | قیمت واحد: ۸۵۰٬۰۰۰",
+            "item_id": "P3",
+            "requested": 5,
+            "remaining_before": 4,
+            "excess": 1
+          }
+        ],
+        "duplicate_of": null,
+        "duplicate_key": {
+          "vendor": "pars tools co",
+          "invoice_no": "INV-1005"
+        },
+        "extracted": {
+          "vendor": {
+            "value": "شرکت ابزار پارس",
+            "readable": true,
+            "evidence": "فروشنده: شرکت ابزار پارس",
+            "canonical_key_vendor": "pars tools co"
+          },
+          "invoice_no": {
+            "value": "INV-1005",
+            "readable": true,
+            "raw": "INV-1005",
+            "evidence": "شماره فاکتور: INV-1005"
+          },
+          "order_no": {
+            "value": "ORD-1001",
+            "readable": true,
+            "raw": "ORD-1001",
+            "evidence": "شماره سفارش: ORD-1001"
+          },
+          "currency": {
+            "value": "IRT",
+            "readable": true,
+            "raw": "تومان",
+            "evidence": "ارز: تومان",
+            "order_currency": "IRT"
+          },
+          "items": [
+            {
+              "line_no": 1,
+              "description": "چکش 500 گرمی",
+              "description_raw": "چکش 500 گرمی",
+              "qty": 5,
+              "unit_price": 850000,
+              "qty_raw": "5",
+              "unit_price_raw": "850٬000",
+              "sku_raw": null,
+              "evidence": "- چکش ۵۰۰ گرمی | تعداد: ۵ | قیمت واحد: ۸۵۰٬۰۰۰",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "P3",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 1.0,
+                "margin": 0.9687,
+                "ambiguous": false,
+                "embedding_score": 1.0,
+                "naive_bayes_posterior": 1.0,
+                "classifier_top": "P3",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "P3",
+                    "score": 1.0,
+                    "embedding_score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P4",
+                    "score": 0.0313,
+                    "embedding_score": 0.0522,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P1",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "P3",
+                    "score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P4",
+                    "score": 0.0522,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P1",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            }
+          ],
+          "discount": {
+            "value": 0,
+            "present": true,
+            "default_zero": false,
+            "raw": "0",
+            "evidence": "تخفیف: ۰"
+          },
+          "tax": {
+            "value": 0,
+            "present": true,
+            "default_zero": false,
+            "raw": "0",
+            "evidence": "مالیات: ۰"
+          },
+          "stated_total": {
+            "value": 4250000,
+            "raw": "4٬250٬000",
+            "evidence": "جمع کل: ۴٬۲۵۰٬۰۰۰"
+          }
+        },
+        "line_checks": [
+          {
+            "line_no": 1,
+            "description": "چکش 500 گرمی",
+            "matched_item_id": "P3",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 1.0,
+            "qty": 5,
+            "unit_price": 850000,
+            "order_unit_price": 850000,
+            "price_match": true,
+            "remaining_before": 4,
+            "qty_within_remaining": false
+          }
+        ],
+        "aggregate_checks": [
+          {
+            "item_id": "P3",
+            "total_qty_in_invoice": 5,
+            "remaining_before": 4,
+            "within_remaining": false
+          }
+        ],
+        "computed_total": 4250000,
+        "stated_total": 4250000,
+        "total_difference_definition": "stated_total - computed_total",
+        "total_difference": 0,
+        "balance_before": {
+          "P1": 15,
+          "P2": 70,
+          "P3": 4,
+          "P4": 8
+        },
+        "balance_after": {
+          "P1": 15,
+          "P2": 70,
+          "P3": 4,
+          "P4": 8
+        },
+        "balance_effect": "none_review",
+        "referenced_order_id": "ORD-1001",
+        "semantic_fallback_flag": false
+      },
+      "F7": {
+        "file_id": "F7",
+        "input_index": 6,
+        "decision": "clean",
+        "reasons": [],
+        "errors": [],
+        "duplicate_of": null,
+        "duplicate_key": {
+          "vendor": "pars tools co",
+          "invoice_no": "INV-1006"
+        },
+        "extracted": {
+          "vendor": {
+            "value": "شرکه ادوات پارس",
+            "readable": true,
+            "evidence": "البائع: شركة أدوات پارس",
+            "canonical_key_vendor": "pars tools co"
+          },
+          "invoice_no": {
+            "value": "INV-1006",
+            "readable": true,
+            "raw": "INV-1006",
+            "evidence": "رقم الفاتورة: INV-1006"
+          },
+          "order_no": {
+            "value": "ORD-1001",
+            "readable": true,
+            "raw": "ORD-1001",
+            "evidence": "رقم الطلب: ORD-1001"
+          },
+          "currency": {
+            "value": "IRT",
+            "readable": true,
+            "raw": "تومان",
+            "evidence": "العملة: تومان",
+            "order_currency": "IRT"
+          },
+          "items": [
+            {
+              "line_no": 1,
+              "description": "مطرقه 500 غرام",
+              "description_raw": "مطرقه 500 غرام",
+              "qty": 4,
+              "unit_price": 850000,
+              "qty_raw": "4",
+              "unit_price_raw": "850٬000",
+              "sku_raw": null,
+              "evidence": "- مطرقة ۵۰۰ غرام | الكمية: ٤ | سعر الوحدة: ٨٥٠٬٠٠٠",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "P3",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 1.0,
+                "margin": 1.0,
+                "ambiguous": false,
+                "embedding_score": 1.0,
+                "naive_bayes_posterior": 1.0,
+                "classifier_top": "P3",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "P3",
+                    "score": 1.0,
+                    "embedding_score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P4",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P1",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "P3",
+                    "score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "P1",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P2",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            },
+            {
+              "line_no": 2,
+              "description": "قفازات واقیه",
+              "description_raw": "قفازات واقیه",
+              "qty": 8,
+              "unit_price": 95000,
+              "qty_raw": "8",
+              "unit_price_raw": "95٬000",
+              "sku_raw": null,
+              "evidence": "- قفازات واقية | الكمية: ٨ | سعر الوحدة: ٩٥٬٠٠٠",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "P4",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 1.0,
+                "margin": 0.9999,
+                "ambiguous": false,
+                "embedding_score": 1.0,
+                "naive_bayes_posterior": 0.9999,
+                "classifier_top": "P4",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "P4",
+                    "score": 1.0,
+                    "embedding_score": 1.0,
+                    "naive_bayes_posterior": 0.9999
+                  },
+                  {
+                    "item_id": "P3",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0001
+                  },
+                  {
+                    "item_id": "P1",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "P4",
+                    "score": 1.0,
+                    "naive_bayes_posterior": 0.9999
+                  },
+                  {
+                    "item_id": "P1",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "P2",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            }
+          ],
+          "discount": {
+            "value": 160000,
+            "present": true,
+            "default_zero": false,
+            "raw": "160٬000",
+            "evidence": "الخصم: ١٦٠٬٠٠٠"
+          },
+          "tax": {
+            "value": 0,
+            "present": true,
+            "default_zero": false,
+            "raw": "0",
+            "evidence": "الضريبة: ٠"
+          },
+          "stated_total": {
+            "value": 4000000,
+            "raw": "4٬000٬000",
+            "evidence": "الإجمالي: ٤٬٠٠٠٬٠٠٠"
+          }
+        },
+        "line_checks": [
+          {
+            "line_no": 1,
+            "description": "مطرقه 500 غرام",
+            "matched_item_id": "P3",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 1.0,
+            "qty": 4,
+            "unit_price": 850000,
+            "order_unit_price": 850000,
+            "price_match": true,
+            "remaining_before": 4,
+            "qty_within_remaining": true
+          },
+          {
+            "line_no": 2,
+            "description": "قفازات واقیه",
+            "matched_item_id": "P4",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 1.0,
+            "qty": 8,
+            "unit_price": 95000,
+            "order_unit_price": 95000,
+            "price_match": true,
+            "remaining_before": 8,
+            "qty_within_remaining": true
+          }
+        ],
+        "aggregate_checks": [
+          {
+            "item_id": "P3",
+            "total_qty_in_invoice": 4,
+            "remaining_before": 4,
+            "within_remaining": true
+          },
+          {
+            "item_id": "P4",
+            "total_qty_in_invoice": 8,
+            "remaining_before": 8,
+            "within_remaining": true
+          }
+        ],
+        "computed_total": 4000000,
+        "stated_total": 4000000,
+        "total_difference_definition": "stated_total - computed_total",
+        "total_difference": 0,
+        "balance_before": {
+          "P1": 15,
+          "P2": 70,
+          "P3": 4,
+          "P4": 8
+        },
+        "balance_after": {
+          "P1": 15,
+          "P2": 70,
+          "P3": 0,
+          "P4": 0
+        },
+        "balance_effect": [
+          {
+            "item_id": "P3",
+            "qty_consumed": 4,
+            "remaining_before": 4,
+            "remaining_after": 0
+          },
+          {
+            "item_id": "P4",
+            "qty_consumed": 8,
+            "remaining_before": 8,
+            "remaining_after": 0
+          }
+        ],
+        "referenced_order_id": "ORD-1001",
+        "semantic_fallback_flag": false
+      },
+      "F8": {
+        "file_id": "F8",
+        "input_index": 7,
+        "decision": "clean",
+        "reasons": [],
+        "errors": [],
+        "duplicate_of": null,
+        "duplicate_key": {
+          "vendor": "al noor stationery",
+          "invoice_no": "AN-001"
+        },
+        "extracted": {
+          "vendor": {
+            "value": "Al-Noor Stationery",
+            "readable": true,
+            "evidence": "Vendor: Al-Noor Stationery",
+            "canonical_key_vendor": "al noor stationery"
+          },
+          "invoice_no": {
+            "value": "AN-001",
+            "readable": true,
+            "raw": "AN-001",
+            "evidence": "Invoice No: AN-001"
+          },
+          "order_no": {
+            "value": "ORD-2002",
+            "readable": true,
+            "raw": "ORD-2002",
+            "evidence": "Order No: ORD-2002"
+          },
+          "currency": {
+            "value": "USD",
+            "readable": true,
+            "raw": "USD",
+            "evidence": "Currency: USD",
+            "order_currency": "USD"
+          },
+          "items": [
+            {
+              "line_no": 1,
+              "description": "A5 notebook",
+              "description_raw": "A5 notebook",
+              "qty": 15,
+              "unit_price": 3.5,
+              "qty_raw": "15",
+              "unit_price_raw": "3.50",
+              "sku_raw": null,
+              "evidence": "- A5 notebook | Qty: 15 | Unit Price: 3.50",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "S1",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 1.0,
+                "margin": 1.0,
+                "ambiguous": false,
+                "embedding_score": 1.0,
+                "naive_bayes_posterior": 0.9999,
+                "classifier_top": "S1",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "S1",
+                    "score": 1.0,
+                    "embedding_score": 1.0,
+                    "naive_bayes_posterior": 0.9999
+                  },
+                  {
+                    "item_id": "S2",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "S3",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "S1",
+                    "score": 1.0,
+                    "naive_bayes_posterior": 0.9999
+                  },
+                  {
+                    "item_id": "S2",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "S3",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            },
+            {
+              "line_no": 2,
+              "description": "Blue pen",
+              "description_raw": "Blue pen",
+              "qty": 20,
+              "unit_price": 1.2,
+              "qty_raw": "20",
+              "unit_price_raw": "1.20",
+              "sku_raw": null,
+              "evidence": "- Blue pen | Qty: 20 | Unit Price: 1.20",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "S2",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 0.9994,
+                "margin": 0.9992,
+                "ambiguous": false,
+                "embedding_score": 1.0,
+                "naive_bayes_posterior": 0.9986,
+                "classifier_top": "S2",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "S2",
+                    "score": 0.9994,
+                    "embedding_score": 1.0,
+                    "naive_bayes_posterior": 0.9986
+                  },
+                  {
+                    "item_id": "S1",
+                    "score": 0.0002,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0005
+                  },
+                  {
+                    "item_id": "S3",
+                    "score": 0.0002,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0005
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "S2",
+                    "score": 1.0,
+                    "naive_bayes_posterior": 0.9986
+                  },
+                  {
+                    "item_id": "S1",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0005
+                  },
+                  {
+                    "item_id": "S3",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0005
+                  }
+                ]
+              }
+            },
+            {
+              "line_no": 3,
+              "description": "Cardboard folder",
+              "description_raw": "Cardboard folder",
+              "qty": 5,
+              "unit_price": 2,
+              "qty_raw": "5",
+              "unit_price_raw": "2.00",
+              "sku_raw": null,
+              "evidence": "- Cardboard folder | Qty: 5 | Unit Price: 2.00",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "S3",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 1.0,
+                "margin": 0.975,
+                "ambiguous": false,
+                "embedding_score": 1.0,
+                "naive_bayes_posterior": 1.0,
+                "classifier_top": "S3",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "S3",
+                    "score": 1.0,
+                    "embedding_score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "S4",
+                    "score": 0.025,
+                    "embedding_score": 0.0417,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "S2",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "S3",
+                    "score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "S4",
+                    "score": 0.0417,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "S1",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            },
+            {
+              "line_no": 4,
+              "description": "Desk stapler",
+              "description_raw": "Desk stapler",
+              "qty": 2,
+              "unit_price": 6.75,
+              "qty_raw": "2",
+              "unit_price_raw": "6.75",
+              "sku_raw": null,
+              "evidence": "- Desk stapler | Qty: 2 | Unit Price: 6.75",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "S4",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 0.9998,
+                "margin": 0.9747,
+                "ambiguous": false,
+                "embedding_score": 1.0,
+                "naive_bayes_posterior": 0.9995,
+                "classifier_top": "S4",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "S4",
+                    "score": 0.9998,
+                    "embedding_score": 1.0,
+                    "naive_bayes_posterior": 0.9995
+                  },
+                  {
+                    "item_id": "S3",
+                    "score": 0.0251,
+                    "embedding_score": 0.0417,
+                    "naive_bayes_posterior": 0.0002
+                  },
+                  {
+                    "item_id": "S2",
+                    "score": 0.0001,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0002
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "S4",
+                    "score": 1.0,
+                    "naive_bayes_posterior": 0.9995
+                  },
+                  {
+                    "item_id": "S3",
+                    "score": 0.0417,
+                    "naive_bayes_posterior": 0.0002
+                  },
+                  {
+                    "item_id": "S1",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0001
+                  }
+                ]
+              }
+            }
+          ],
+          "discount": {
+            "value": 0,
+            "present": true,
+            "default_zero": false,
+            "raw": "0",
+            "evidence": "Discount: 0"
+          },
+          "tax": {
+            "value": 1.5,
+            "present": true,
+            "default_zero": false,
+            "raw": "1.50",
+            "evidence": "Tax: 1.50"
+          },
+          "stated_total": {
+            "value": 101.5,
+            "raw": "101.50",
+            "evidence": "Total: 101.50"
+          }
+        },
+        "line_checks": [
+          {
+            "line_no": 1,
+            "description": "A5 notebook",
+            "matched_item_id": "S1",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 1.0,
+            "qty": 15,
+            "unit_price": 3.5,
+            "order_unit_price": 3.5,
+            "price_match": true,
+            "remaining_before": 40,
+            "qty_within_remaining": true
+          },
+          {
+            "line_no": 2,
+            "description": "Blue pen",
+            "matched_item_id": "S2",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 0.9994,
+            "qty": 20,
+            "unit_price": 1.2,
+            "order_unit_price": 1.2,
+            "price_match": true,
+            "remaining_before": 60,
+            "qty_within_remaining": true
+          },
+          {
+            "line_no": 3,
+            "description": "Cardboard folder",
+            "matched_item_id": "S3",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 1.0,
+            "qty": 5,
+            "unit_price": 2,
+            "order_unit_price": 2,
+            "price_match": true,
+            "remaining_before": 25,
+            "qty_within_remaining": true
+          },
+          {
+            "line_no": 4,
+            "description": "Desk stapler",
+            "matched_item_id": "S4",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 0.9998,
+            "qty": 2,
+            "unit_price": 6.75,
+            "order_unit_price": 6.75,
+            "price_match": true,
+            "remaining_before": 10,
+            "qty_within_remaining": true
+          }
+        ],
+        "aggregate_checks": [
+          {
+            "item_id": "S1",
+            "total_qty_in_invoice": 15,
+            "remaining_before": 40,
+            "within_remaining": true
+          },
+          {
+            "item_id": "S2",
+            "total_qty_in_invoice": 20,
+            "remaining_before": 60,
+            "within_remaining": true
+          },
+          {
+            "item_id": "S3",
+            "total_qty_in_invoice": 5,
+            "remaining_before": 25,
+            "within_remaining": true
+          },
+          {
+            "item_id": "S4",
+            "total_qty_in_invoice": 2,
+            "remaining_before": 10,
+            "within_remaining": true
+          }
+        ],
+        "computed_total": 101.5,
+        "stated_total": 101.5,
+        "total_difference_definition": "stated_total - computed_total",
+        "total_difference": 0,
+        "balance_before": {
+          "S1": 40,
+          "S2": 60,
+          "S3": 25,
+          "S4": 10
+        },
+        "balance_after": {
+          "S1": 25,
+          "S2": 40,
+          "S3": 20,
+          "S4": 8
+        },
+        "balance_effect": [
+          {
+            "item_id": "S1",
+            "qty_consumed": 15,
+            "remaining_before": 40,
+            "remaining_after": 25
+          },
+          {
+            "item_id": "S2",
+            "qty_consumed": 20,
+            "remaining_before": 60,
+            "remaining_after": 40
+          },
+          {
+            "item_id": "S3",
+            "qty_consumed": 5,
+            "remaining_before": 25,
+            "remaining_after": 20
+          },
+          {
+            "item_id": "S4",
+            "qty_consumed": 2,
+            "remaining_before": 10,
+            "remaining_after": 8
+          }
+        ],
+        "referenced_order_id": "ORD-2002",
+        "semantic_fallback_flag": false
+      },
+      "F9": {
+        "file_id": "F9",
+        "input_index": 8,
+        "decision": "clean",
+        "reasons": [],
+        "errors": [],
+        "duplicate_of": null,
+        "duplicate_key": {
+          "vendor": "al noor stationery",
+          "invoice_no": "AN-002"
+        },
+        "extracted": {
+          "vendor": {
+            "value": "موسسه النور للقرطاسیه",
+            "readable": true,
+            "evidence": "البائع: مؤسسة النور للقرطاسیة",
+            "canonical_key_vendor": "al noor stationery"
+          },
+          "invoice_no": {
+            "value": "AN-002",
+            "readable": true,
+            "raw": "AN-002",
+            "evidence": "رقم الفاتورة: AN-002"
+          },
+          "order_no": {
+            "value": "ORD-2002",
+            "readable": true,
+            "raw": "ORD-2002",
+            "evidence": "رقم الطلب: ORD-2002"
+          },
+          "currency": {
+            "value": "USD",
+            "readable": true,
+            "raw": "دولار",
+            "evidence": "العملة: دولار",
+            "order_currency": "USD"
+          },
+          "items": [
+            {
+              "line_no": 1,
+              "description": "دفتر ملاحظات A5",
+              "description_raw": "دفتر ملاحظات A5",
+              "qty": 10,
+              "unit_price": 3.5,
+              "qty_raw": "10",
+              "unit_price_raw": "3٫5",
+              "sku_raw": null,
+              "evidence": "- دفتر ملاحظات A5 | الكمية: ١٠ | سعر الوحدة: ٣٫٥",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "S1",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 1.0,
+                "margin": 0.9598,
+                "ambiguous": false,
+                "embedding_score": 1.0,
+                "naive_bayes_posterior": 1.0,
+                "classifier_top": "S1",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "S1",
+                    "score": 1.0,
+                    "embedding_score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "S3",
+                    "score": 0.0402,
+                    "embedding_score": 0.0671,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "S2",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "S1",
+                    "score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "S3",
+                    "score": 0.0671,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "S2",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            },
+            {
+              "line_no": 2,
+              "description": "قلم حبر ازرق",
+              "description_raw": "قلم حبر ازرق",
+              "qty": 15,
+              "unit_price": 1.2,
+              "qty_raw": "15",
+              "unit_price_raw": "1٫2",
+              "sku_raw": null,
+              "evidence": "- قلم حبر أزرق | الكمية: ١٥ | سعر الوحدة: ١٫٢",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "S2",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 1.0,
+                "margin": 1.0,
+                "ambiguous": false,
+                "embedding_score": 1.0,
+                "naive_bayes_posterior": 1.0,
+                "classifier_top": "S2",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "S2",
+                    "score": 1.0,
+                    "embedding_score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "S1",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "S3",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "S2",
+                    "score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "S1",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "S3",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            }
+          ],
+          "discount": {
+            "value": 3,
+            "present": true,
+            "default_zero": false,
+            "raw": "3",
+            "evidence": "الخصم: ٣"
+          },
+          "tax": {
+            "value": 0,
+            "present": true,
+            "default_zero": false,
+            "raw": "0",
+            "evidence": "الضريبة: ٠"
+          },
+          "stated_total": {
+            "value": 50,
+            "raw": "50",
+            "evidence": "الإجمالي: ٥٠"
+          }
+        },
+        "line_checks": [
+          {
+            "line_no": 1,
+            "description": "دفتر ملاحظات A5",
+            "matched_item_id": "S1",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 1.0,
+            "qty": 10,
+            "unit_price": 3.5,
+            "order_unit_price": 3.5,
+            "price_match": true,
+            "remaining_before": 25,
+            "qty_within_remaining": true
+          },
+          {
+            "line_no": 2,
+            "description": "قلم حبر ازرق",
+            "matched_item_id": "S2",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 1.0,
+            "qty": 15,
+            "unit_price": 1.2,
+            "order_unit_price": 1.2,
+            "price_match": true,
+            "remaining_before": 40,
+            "qty_within_remaining": true
+          }
+        ],
+        "aggregate_checks": [
+          {
+            "item_id": "S1",
+            "total_qty_in_invoice": 10,
+            "remaining_before": 25,
+            "within_remaining": true
+          },
+          {
+            "item_id": "S2",
+            "total_qty_in_invoice": 15,
+            "remaining_before": 40,
+            "within_remaining": true
+          }
+        ],
+        "computed_total": 50,
+        "stated_total": 50,
+        "total_difference_definition": "stated_total - computed_total",
+        "total_difference": 0,
+        "balance_before": {
+          "S1": 25,
+          "S2": 40,
+          "S3": 20,
+          "S4": 8
+        },
+        "balance_after": {
+          "S1": 15,
+          "S2": 25,
+          "S3": 20,
+          "S4": 8
+        },
+        "balance_effect": [
+          {
+            "item_id": "S1",
+            "qty_consumed": 10,
+            "remaining_before": 25,
+            "remaining_after": 15
+          },
+          {
+            "item_id": "S2",
+            "qty_consumed": 15,
+            "remaining_before": 40,
+            "remaining_after": 25
+          }
+        ],
+        "referenced_order_id": "ORD-2002",
+        "semantic_fallback_flag": false
+      },
+      "F10": {
+        "file_id": "F10",
+        "input_index": 9,
+        "decision": "review",
+        "reasons": [
+          "missing_or_unreadable_unit_price"
+        ],
+        "errors": [
+          {
+            "code": "missing_or_unreadable_unit_price",
+            "field": "items[1].unit_price",
+            "message_fa": "قیمت واحد قلم ناخوانا یا ذکر نشده است؛ از روی سفارش حدس زده نشد.",
+            "evidence": "- پوشه مقوایی A4 | تعداد: ۴ | قیمت واحد: نامشخص"
+          }
+        ],
+        "duplicate_of": null,
+        "duplicate_key": {
+          "vendor": "al noor stationery",
+          "invoice_no": "AN-003"
+        },
+        "extracted": {
+          "vendor": {
+            "value": "Al-Noor Stationery",
+            "readable": true,
+            "evidence": "فروشنده: Al-Noor Stationery",
+            "canonical_key_vendor": "al noor stationery"
+          },
+          "invoice_no": {
+            "value": "AN-003",
+            "readable": true,
+            "raw": "AN-003",
+            "evidence": "شماره فاکتور: AN-003"
+          },
+          "order_no": {
+            "value": "ORD-2002",
+            "readable": true,
+            "raw": "ORD-2002",
+            "evidence": "شماره سفارش: ORD-2002"
+          },
+          "currency": {
+            "value": "USD",
+            "readable": true,
+            "raw": "دلار",
+            "evidence": "ارز: دلار",
+            "order_currency": "USD"
+          },
+          "items": [
+            {
+              "line_no": 1,
+              "description": "پوشه مقوایی A4",
+              "description_raw": "پوشه مقوایی A4",
+              "qty": 4,
+              "unit_price": null,
+              "qty_raw": "4",
+              "unit_price_raw": "نامشخص",
+              "sku_raw": null,
+              "evidence": "- پوشه مقوایی A4 | تعداد: ۴ | قیمت واحد: نامشخص",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": false
+              },
+              "matched_item_id": "S3",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 1.0,
+                "margin": 1.0,
+                "ambiguous": false,
+                "embedding_score": 1.0,
+                "naive_bayes_posterior": 1.0,
+                "classifier_top": "S3",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "S3",
+                    "score": 1.0,
+                    "embedding_score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "S2",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "S1",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "S3",
+                    "score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "S1",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "S2",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            },
+            {
+              "line_no": 2,
+              "description": "منگنه رومیزی فلزی",
+              "description_raw": "منگنه رومیزی فلزی",
+              "qty": 1,
+              "unit_price": 6.75,
+              "qty_raw": "1",
+              "unit_price_raw": "6٫75",
+              "sku_raw": null,
+              "evidence": "- منگنه رومیزی فلزی | تعداد: ۱ | قیمت واحد: ۶٫۷۵",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "S4",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 1.0,
+                "margin": 1.0,
+                "ambiguous": false,
+                "embedding_score": 1.0,
+                "naive_bayes_posterior": 1.0,
+                "classifier_top": "S4",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "S4",
+                    "score": 1.0,
+                    "embedding_score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "S2",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "S1",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "S4",
+                    "score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "S1",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "S2",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            }
+          ],
+          "discount": {
+            "value": 0,
+            "present": true,
+            "default_zero": false,
+            "raw": "0",
+            "evidence": "تخفیف: ۰"
+          },
+          "tax": {
+            "value": 0,
+            "present": true,
+            "default_zero": false,
+            "raw": "0",
+            "evidence": "مالیات: ۰"
+          },
+          "stated_total": {
+            "value": 14.75,
+            "raw": "14٫75",
+            "evidence": "جمع کل: ۱۴٫۷۵"
+          }
+        },
+        "line_checks": [
+          {
+            "line_no": 1,
+            "description": "پوشه مقوایی A4",
+            "matched_item_id": "S3",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 1.0,
+            "qty": 4,
+            "unit_price": null,
+            "order_unit_price": 2,
+            "price_match": null,
+            "remaining_before": 20,
+            "qty_within_remaining": true
+          },
+          {
+            "line_no": 2,
+            "description": "منگنه رومیزی فلزی",
+            "matched_item_id": "S4",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 1.0,
+            "qty": 1,
+            "unit_price": 6.75,
+            "order_unit_price": 6.75,
+            "price_match": true,
+            "remaining_before": 8,
+            "qty_within_remaining": true
+          }
+        ],
+        "aggregate_checks": [
+          {
+            "item_id": "S3",
+            "total_qty_in_invoice": 4,
+            "remaining_before": 20,
+            "within_remaining": true
+          },
+          {
+            "item_id": "S4",
+            "total_qty_in_invoice": 1,
+            "remaining_before": 8,
+            "within_remaining": true
+          }
+        ],
+        "computed_total": null,
+        "stated_total": 14.75,
+        "total_difference_definition": "stated_total - computed_total",
+        "total_difference": null,
+        "balance_before": {
+          "S1": 15,
+          "S2": 25,
+          "S3": 20,
+          "S4": 8
+        },
+        "balance_after": {
+          "S1": 15,
+          "S2": 25,
+          "S3": 20,
+          "S4": 8
+        },
+        "balance_effect": "none_review",
+        "referenced_order_id": "ORD-2002",
+        "semantic_fallback_flag": false
+      },
+      "F11": {
+        "file_id": "F11",
+        "input_index": 10,
+        "decision": "review",
+        "reasons": [
+          "currency_mismatch"
+        ],
+        "errors": [
+          {
+            "code": "currency_mismatch",
+            "field": "currency",
+            "message_fa": "ارز فاکتور با ارز سفارش نمی‌خواند.",
+            "evidence": "Currency: EUR",
+            "expected": "USD",
+            "actual": "EUR"
+          }
+        ],
+        "duplicate_of": null,
+        "duplicate_key": {
+          "vendor": "al noor stationery",
+          "invoice_no": "AN-004"
+        },
+        "extracted": {
+          "vendor": {
+            "value": "Al-Noor Stationery",
+            "readable": true,
+            "evidence": "Vendor: Al-Noor Stationery",
+            "canonical_key_vendor": "al noor stationery"
+          },
+          "invoice_no": {
+            "value": "AN-004",
+            "readable": true,
+            "raw": "AN-004",
+            "evidence": "Invoice No: AN-004"
+          },
+          "order_no": {
+            "value": "ORD-2002",
+            "readable": true,
+            "raw": "ORD-2002",
+            "evidence": "Order No: ORD-2002"
+          },
+          "currency": {
+            "value": "EUR",
+            "readable": true,
+            "raw": "EUR",
+            "evidence": "Currency: EUR",
+            "order_currency": "USD"
+          },
+          "items": [
+            {
+              "line_no": 1,
+              "description": "A5 notebook",
+              "description_raw": "A5 notebook",
+              "qty": 5,
+              "unit_price": 3.5,
+              "qty_raw": "5",
+              "unit_price_raw": "3.50",
+              "sku_raw": null,
+              "evidence": "- A5 notebook | Qty: 5 | Unit Price: 3.50",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "S1",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 1.0,
+                "margin": 1.0,
+                "ambiguous": false,
+                "embedding_score": 1.0,
+                "naive_bayes_posterior": 0.9999,
+                "classifier_top": "S1",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "S1",
+                    "score": 1.0,
+                    "embedding_score": 1.0,
+                    "naive_bayes_posterior": 0.9999
+                  },
+                  {
+                    "item_id": "S2",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "S3",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "S1",
+                    "score": 1.0,
+                    "naive_bayes_posterior": 0.9999
+                  },
+                  {
+                    "item_id": "S2",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "S3",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            },
+            {
+              "line_no": 2,
+              "description": "Blue pen",
+              "description_raw": "Blue pen",
+              "qty": 5,
+              "unit_price": 1.2,
+              "qty_raw": "5",
+              "unit_price_raw": "1.20",
+              "sku_raw": null,
+              "evidence": "- Blue pen | Qty: 5 | Unit Price: 1.20",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "S2",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 0.9994,
+                "margin": 0.9992,
+                "ambiguous": false,
+                "embedding_score": 1.0,
+                "naive_bayes_posterior": 0.9986,
+                "classifier_top": "S2",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "S2",
+                    "score": 0.9994,
+                    "embedding_score": 1.0,
+                    "naive_bayes_posterior": 0.9986
+                  },
+                  {
+                    "item_id": "S1",
+                    "score": 0.0002,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0005
+                  },
+                  {
+                    "item_id": "S3",
+                    "score": 0.0002,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0005
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "S2",
+                    "score": 1.0,
+                    "naive_bayes_posterior": 0.9986
+                  },
+                  {
+                    "item_id": "S1",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0005
+                  },
+                  {
+                    "item_id": "S3",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0005
+                  }
+                ]
+              }
+            }
+          ],
+          "discount": {
+            "value": 0,
+            "present": true,
+            "default_zero": false,
+            "raw": "0",
+            "evidence": "Discount: 0"
+          },
+          "tax": {
+            "value": 0,
+            "present": true,
+            "default_zero": false,
+            "raw": "0",
+            "evidence": "Tax: 0"
+          },
+          "stated_total": {
+            "value": 23.5,
+            "raw": "23.50",
+            "evidence": "Total: 23.50"
+          }
+        },
+        "line_checks": [
+          {
+            "line_no": 1,
+            "description": "A5 notebook",
+            "matched_item_id": "S1",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 1.0,
+            "qty": 5,
+            "unit_price": 3.5,
+            "order_unit_price": 3.5,
+            "price_match": true,
+            "remaining_before": 15,
+            "qty_within_remaining": true
+          },
+          {
+            "line_no": 2,
+            "description": "Blue pen",
+            "matched_item_id": "S2",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 0.9994,
+            "qty": 5,
+            "unit_price": 1.2,
+            "order_unit_price": 1.2,
+            "price_match": true,
+            "remaining_before": 25,
+            "qty_within_remaining": true
+          }
+        ],
+        "aggregate_checks": [
+          {
+            "item_id": "S1",
+            "total_qty_in_invoice": 5,
+            "remaining_before": 15,
+            "within_remaining": true
+          },
+          {
+            "item_id": "S2",
+            "total_qty_in_invoice": 5,
+            "remaining_before": 25,
+            "within_remaining": true
+          }
+        ],
+        "computed_total": 23.5,
+        "stated_total": 23.5,
+        "total_difference_definition": "stated_total - computed_total",
+        "total_difference": 0,
+        "balance_before": {
+          "S1": 15,
+          "S2": 25,
+          "S3": 20,
+          "S4": 8
+        },
+        "balance_after": {
+          "S1": 15,
+          "S2": 25,
+          "S3": 20,
+          "S4": 8
+        },
+        "balance_effect": "none_review",
+        "referenced_order_id": "ORD-2002",
+        "semantic_fallback_flag": false
+      },
+      "F12": {
+        "file_id": "F12",
+        "input_index": 11,
+        "decision": "review",
+        "reasons": [
+          "missing_or_unreadable_invoice_number"
+        ],
+        "errors": [
+          {
+            "code": "missing_or_unreadable_invoice_number",
+            "field": "invoice_no",
+            "message_fa": "شماره فاکتور ذکر نشده یا ناخواناست.",
+            "evidence": "شماره فاکتور: ناخوانا"
+          }
+        ],
+        "duplicate_of": null,
+        "duplicate_key": null,
+        "extracted": {
+          "vendor": {
+            "value": "Al-Noor Stationery",
+            "readable": true,
+            "evidence": "فروشنده: Al-Noor Stationery",
+            "canonical_key_vendor": "al noor stationery"
+          },
+          "invoice_no": {
+            "value": null,
+            "readable": false,
+            "raw": "ناخوانا",
+            "evidence": "شماره فاکتور: ناخوانا"
+          },
+          "order_no": {
+            "value": "ORD-2002",
+            "readable": true,
+            "raw": "ORD-2002",
+            "evidence": "شماره سفارش: ORD-2002"
+          },
+          "currency": {
+            "value": "USD",
+            "readable": true,
+            "raw": "دلار",
+            "evidence": "ارز: دلار",
+            "order_currency": "USD"
+          },
+          "items": [
+            {
+              "line_no": 1,
+              "description": "منگنه رومیزی فلزی",
+              "description_raw": "منگنه رومیزی فلزی",
+              "qty": 2,
+              "unit_price": 6.75,
+              "qty_raw": "2",
+              "unit_price_raw": "6٫75",
+              "sku_raw": null,
+              "evidence": "- منگنه رومیزی فلزی | تعداد: ۲ | قیمت واحد: ۶٫۷۵",
+              "readable": {
+                "description": true,
+                "qty": true,
+                "unit_price": true
+              },
+              "matched_item_id": "S4",
+              "match": {
+                "method": "hybrid_embedding_naive_bayes",
+                "score": 1.0,
+                "margin": 1.0,
+                "ambiguous": false,
+                "embedding_score": 1.0,
+                "naive_bayes_posterior": 1.0,
+                "classifier_top": "S4",
+                "conflict": null,
+                "top_candidates": [
+                  {
+                    "item_id": "S4",
+                    "score": 1.0,
+                    "embedding_score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "S2",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "S1",
+                    "score": 0.0,
+                    "embedding_score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ],
+                "raw_top": [
+                  {
+                    "item_id": "S4",
+                    "score": 1.0,
+                    "naive_bayes_posterior": 1.0
+                  },
+                  {
+                    "item_id": "S1",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  },
+                  {
+                    "item_id": "S2",
+                    "score": 0.0,
+                    "naive_bayes_posterior": 0.0
+                  }
+                ]
+              }
+            }
+          ],
+          "discount": {
+            "value": 0,
+            "present": true,
+            "default_zero": false,
+            "raw": "0",
+            "evidence": "تخفیف: ۰"
+          },
+          "tax": {
+            "value": 0,
+            "present": true,
+            "default_zero": false,
+            "raw": "0",
+            "evidence": "مالیات: ۰"
+          },
+          "stated_total": {
+            "value": 13.5,
+            "raw": "13٫50",
+            "evidence": "جمع کل: ۱۳٫۵۰"
+          }
+        },
+        "line_checks": [
+          {
+            "line_no": 1,
+            "description": "منگنه رومیزی فلزی",
+            "matched_item_id": "S4",
+            "match_method": "hybrid_embedding_naive_bayes",
+            "match_score": 1.0,
+            "qty": 2,
+            "unit_price": 6.75,
+            "order_unit_price": 6.75,
+            "price_match": true,
+            "remaining_before": 8,
+            "qty_within_remaining": true
+          }
+        ],
+        "aggregate_checks": [
+          {
+            "item_id": "S4",
+            "total_qty_in_invoice": 2,
+            "remaining_before": 8,
+            "within_remaining": true
+          }
+        ],
+        "computed_total": 13.5,
+        "stated_total": 13.5,
+        "total_difference_definition": "stated_total - computed_total",
+        "total_difference": 0,
+        "balance_before": {
+          "S1": 15,
+          "S2": 25,
+          "S3": 20,
+          "S4": 8
+        },
+        "balance_after": {
+          "S1": 15,
+          "S2": 25,
+          "S3": 20,
+          "S4": 8
+        },
+        "balance_effect": "none_review",
+        "referenced_order_id": "ORD-2002",
+        "semantic_fallback_flag": false
+      }
+    }
+  }
+}

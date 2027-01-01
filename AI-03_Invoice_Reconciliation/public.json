@@ -1,0 +1,16 @@
+{
+  "decisions": {
+    "F1": "clean",
+    "F2": "clean",
+    "F3": "duplicate",
+    "F4": "review",
+    "F5": "review",
+    "F6": "review",
+    "F7": "clean",
+    "F8": "clean",
+    "F9": "clean",
+    "F10": "review",
+    "F11": "review",
+    "F12": "review"
+  }
+}
